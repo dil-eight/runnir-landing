@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/prune-export.mjs out && pagefind --site out --output-path out/_pagefind",
+    "build": "next build && node scripts/prune-export.mjs out && node scripts/build-press-kit.mjs out && pagefind --site out --output-path out/_pagefind",
     "start": "next start",
     "lint": "tsc --noEmit"
   },
@@ -21,6 +21,7 @@
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "fflate": "^0.8.3",
     "pagefind": "^1.6.0",
     "tailwindcss": "4",
     "typescript": "^5.9.3"

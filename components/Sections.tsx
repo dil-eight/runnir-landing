@@ -78,6 +78,7 @@ export function Footer() {
     { href: "/docs", label: "Docs", internal: true },
     { href: "/changelog", label: "Changelog", internal: true },
     { href: "/blog", label: "Blog", internal: true },
+    { href: "/press", label: "Press", internal: true },
     { href: `${REPO_URL}/blob/main/CONTRIBUTING.md`, label: "Contributing" },
     { href: `${REPO_URL}/blob/main/SECURITY.md`, label: "Security" },
   ];

@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/legal`, lastModified, changeFrequency: "yearly", priority: 0.2 },
     ...docPages().map((p) => ({ url: `${SITE_URL}${p}`, lastModified, changeFrequency: "weekly" as const, priority: p === "/docs" ? 0.8 : 0.7 })),
     { url: `${SITE_URL}/changelog`, lastModified: new Date(loadChangelog()[0].date), changeFrequency: "weekly", priority: 0.6 },
+    { url: `${SITE_URL}/press`, lastModified, changeFrequency: "yearly", priority: 0.4 },
     { url: `${SITE_URL}/blog`, lastModified: posts[0] ? new Date(posts[0].date) : lastModified, changeFrequency: "weekly", priority: 0.5 },
     ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: new Date(p.date), changeFrequency: "yearly" as const, priority: 0.5 })),
   ];

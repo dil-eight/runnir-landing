@@ -34,3 +34,5 @@ jobs:
         run: node scripts/check-changelog.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Check the press kit
+        run: node scripts/check-press.mjs out

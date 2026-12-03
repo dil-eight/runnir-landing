@@ -1,0 +1,15 @@
+{
+  "oneLine": "Runnir is a free, open-source Mac app to launch GitHub Actions workflows, test them locally and watch every pipeline.",
+  "paragraph": "Runnir is a native macOS app for GitHub Actions. It starts workflows with typed inputs that are checked before anything is sent, checks workflow files offline with actionlint, runs jobs locally with act on the container engine you already use (Beta), and shows the runs of your repositories in one window and in the menu bar. Your GitHub token stays in the macOS Keychain, nothing is cloned into or written to your repositories, and the only analytics on by default are anonymous counts. Runnir is free and open source under the Apache License 2.0 and is developed by DIL EIGHT LLC. Its first public alpha was published on November 30, 2026.",
+  "facts": [
+    { "label": "Platform", "value": "macOS 15 or newer" },
+    { "label": "License", "value": "Apache License 2.0" },
+    { "label": "Developer", "value": "DIL EIGHT LLC, a Florida limited liability company" },
+    { "label": "First public version", "value": "v0.1.0-alpha.1, November 30, 2026" },
+    { "label": "Status", "value": "Alpha. Local runs are Beta." },
+    { "label": "Source code", "value": "https://github.com/dil-eight/runnir" },
+    { "label": "Website", "value": "https://www.runnir.com" }
+  ],
+  "contact": "support@dil8.io",
+  "screenshots": []
+}

@@ -8,6 +8,8 @@ export const URLS = [
   { path: "/docs", type: "text/html" },
   { path: "/changelog", type: "text/html" },
   { path: "/blog", type: "text/html" },
+  { path: "/press", type: "text/html" },
+  { path: "/press/runnir-press-kit.zip", type: "zip" },
   { path: "/blog/rss.xml", type: "xml" },
   { path: "/_pagefind/pagefind.js", type: "javascript" },
   { path: "/legal/current.json", type: "application/json" },
