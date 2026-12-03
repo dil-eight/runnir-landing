@@ -17,14 +17,11 @@ export const DESCRIPTION =
   "Runnir is an open-source native macOS app to launch GitHub Actions workflows, test them locally and watch every pipeline from one window and the menu bar. Free and licensed under Apache 2.0.";
 
 export const NAV = [
-  { href: "/#launch", label: "Launch" },
-  { href: "/#run-locally", label: "Run locally" },
-  { href: "/#pipelines", label: "Pipelines" },
-  { href: "/#menu-bar", label: "Menu bar" },
-  { href: "/#open-source", label: "Open source" },
+  { href: "/#launch", label: "Features" },
   { href: "/docs", label: "Docs" },
   { href: "/changelog", label: "Changelog" },
   { href: "/blog", label: "Blog" },
+  { href: "/#open-source", label: "Open source" },
 ];
 
 export type Feature = {
