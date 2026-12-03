@@ -5,7 +5,6 @@ import { legalMetadata } from "@/lib/legal/meta";
 
 const doc = current("terms");
 
-export const revalidate = 1800;
 export const metadata = legalMetadata(doc, "/terms");
 
 export default function Page() {
