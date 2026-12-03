@@ -1,0 +1,61 @@
+---
+title: GitHub access
+description: Sign in to GitHub with the Runnir Desktop app or a personal access token, and what each permission is for.
+---
+
+# GitHub access
+
+<CheckedAgainst />
+
+Runnir reads workflows, runs and logs from GitHub, and starts, cancels and re-runs workflows for you. It needs a sign-in for that. Runnir never sees your password, and keeps the sign-in only in your Mac's Keychain.
+
+There are two ways in: the **Runnir Desktop** GitHub app (the default) and a **personal access token**. Local repositories and offline validation work without either.
+
+## Sign in with Runnir Desktop
+
+1. Click the GitHub row at the bottom of the sidebar, or open **Settings › Account** and click **Connect GitHub...**. The **Connect GitHub** sheet opens.
+2. Click **Connect**. Runnir shows a one-time code and opens GitHub: enter the code there and confirm. Use **Copy** for the code and **Open GitHub Again** if the page closed.
+3. When Runnir says **Signed in as** your login, click **Install on Repositories...** and choose the accounts and repositories you want to use. Click **Done** when you are back.
+
+Runnir sees only repositories where the Runnir Desktop app is installed. To add or remove repositories later, use **Manage Repository Access...** in Settings › Account.
+
+Runnir renews the sign-in itself when it can. If GitHub refuses the renewal, for example because you revoked the authorization, Runnir says the sign-in was rejected and asks you to sign in again.
+
+### What the app is allowed to do
+
+| Permission | Level | What Runnir uses it for |
+| --- | --- | --- |
+| Actions | Read and write | Read workflows, runs and logs, and start, cancel and re-run them. |
+| Contents | Read-only | Read branches and workflow files. |
+| Pull requests | Read-only | Show pull requests and the runs they started. |
+| Metadata | Read-only | Added by GitHub to every sign-in. |
+
+If a later version of Runnir asks for more, an owner of each installation has to accept the new permissions on GitHub first; Runnir tells you which ones are waiting. Starting, cancelling and re-running also need write access to the repository itself, and Runnir says so when you lack it.
+
+## Sign in with a token
+
+Use a token if you cannot install the app on an organization, or prefer one.
+
+1. In the connection sheet click **Use a Token Instead...**.
+2. Click **Create Token on GitHub...**. GitHub's form opens with the name and permissions filled in.
+   - A fine-grained token (recommended) needs **Actions: Read and write** and **Contents: Read-only** on the repositories you choose, and **Pull requests: Read-only** to see pull requests. GitHub adds Metadata itself.
+   - A classic token needs the `repo` scope, authorized for single sign-on if your organization asks.
+3. Create the token and paste it into the field.
+
+Before using it, Runnir asks GitHub what the token can do and marks each permission **Has it**, **Missing** or **Not known yet**. GitHub shows write access only when a change is tried, so for Actions it may say so and ask you to confirm the choice in the token's form.
+
+With a token, Runnir lists the repositories the token reaches. To change them, or to revoke the token, use **Token Settings on GitHub...** in Settings › Account.
+
+## Sign out
+
+**Sign Out** in Settings › Account removes the sign-in from this Mac's Keychain. Your workspaces and saved runs stay. The authorization itself stays valid on GitHub until you remove it: **Manage Authorization on GitHub...** (app sign-in) or the token's settings (token).
+
+## Offline
+
+If GitHub cannot be reached, Runnir keeps your sign-in, shows the last saved data with its age, and recovers by itself when the network returns. In Settings › Account you may see **Signed in; GitHub is unreachable right now.**
+
+## Related
+
+- [GitHub Enterprise](/docs/github-enterprise): servers other than github.com sign in with a token only.
+- [Privacy and security](/docs/privacy-and-security): where the sign-in is stored.
+- [Troubleshooting](/docs/troubleshooting): "GitHub does not accept this token" and similar messages.

@@ -1,0 +1,63 @@
+---
+title: Launch workflows
+description: Start workflow_dispatch workflows from Runnir with typed inputs, saved presets and a review before anything is sent.
+---
+
+# Launch workflows
+
+<CheckedAgainst />
+
+Runnir starts a workflow that has a `workflow_dispatch` trigger and shows its inputs as a form, so a typo in a branch or a missing required value is caught before GitHub gets the request.
+
+## Start a workflow
+
+1. Open **Run Workflow...** in the **Workspace** toolbar, **Run...** next to a workflow in **Workflows**, or **Run** / **New...** under **RUN MANUALLY** on the Overview.
+2. Choose the **Workflow** and the **Branch or tag**. If the workflow has no `workflow_dispatch` trigger on that ref, Runnir says it cannot be started by hand there.
+3. Fill in the inputs. A `choice` input is a dropdown, a `boolean` a checkbox, and a `string` or `number` a text field. Required inputs, numbers, booleans and choices are checked before you can go on.
+4. Click **Review...**. Runnir shows **Check before running**: GitHub runs the version of the workflow on that ref, not your local copy, and starting a run on GitHub's runners is not undone by closing Runnir. The review is valid for a limited time and says until when; after that, review again.
+5. Click **Run Workflow**. If you turned on Touch ID for manual runs, Runnir asks for it now. Cancelling at any point sends nothing.
+
+When GitHub accepts the request Runnir says **Run #n started**; **Show Run** opens it. If the run has not appeared yet, it shows up with the recent runs when it starts. Runs started this way carry a **started from Runnir** mark.
+
+### Touch ID before every run
+
+**Settings › Runs › Manual Runs › Confirm with Touch ID before starting a workflow** makes Runnir ask for Touch ID (or your Mac's password) after you review a run and before it is sent. Off by default.
+
+## Presets
+
+A preset remembers a branch and the input values.
+
+- Choose one from **Preset** in the sheet. **Save as New Preset...** saves the current values (**Save Preset**); for an applied preset, **Update**, **Rename** and **Delete Preset** are in the same menu.
+- Presets stay on this Mac. An input whose name or description looks like a secret (`token`, `password`, `key` and similar) is never saved, and Runnir tells you which ones it left out. Do not put secrets in other inputs.
+- Saved presets also appear on the Overview under **RUN MANUALLY**, each with a **Run** button that opens the same review.
+
+### Presets in the repository
+
+A repository can share presets with everyone who uses Runnir on it. Put one YAML file per preset in `.runnir/launches/` (`.yml` or `.yaml`):
+
+```yaml
+name: Deploy to staging
+workflow: deploy.yml
+ref: main
+inputs:
+  environment: staging
+  dry_run: "false"
+```
+
+- `name` (up to 80 characters) and `workflow` (a file name in `.github/workflows`) are required. `ref` is a branch or tag and is optional; without it the preset keeps the form's branch. `inputs` maps input names to text, number or true/false values, as written.
+- Up to 100 files of at most 64 KiB, up to 25 inputs each. Runnir reads these files and never changes them: edit the file, commit it, and everyone gets the change.
+- They are listed under **In This Repository** in the preset menu and on the Overview, next to **On This Mac** presets.
+- A file Runnir cannot use is listed with the reason (invalid YAML, an unknown key, a workflow that is not in `.github/workflows`), and the others still work.
+- An input that looks like a secret is not applied from a shared preset. Do not put secrets in these files.
+
+## Earlier runs
+
+**History** lists what Runnir sent for this workflow. Choose an entry to fill the form with its values (nothing is sent), **Compare...** two entries side by side, or **Clear history...** to forget them. Values that look secret are not kept.
+
+## Approve a deployment
+
+A job that waits for an environment approval shows a ▶ in the run's pipeline. Click it and Runnir asks **Approve the deployment to ...?** before it sends the approval; the waiting job and the jobs after it go on.
+
+<Callout type="warning">
+Starting, cancelling and re-running runs is covered by tests against a fake GitHub. It has not yet been checked in a controlled run against github.com, so try it on a repository where a wrong run does no harm.
+</Callout>

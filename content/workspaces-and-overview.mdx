@@ -1,0 +1,58 @@
+---
+title: Workspaces and Overview
+description: How Runnir remembers your repositories, switches between them and shows the Overview of each.
+---
+
+# Workspaces and Overview
+
+<CheckedAgainst />
+
+## Workspaces
+
+A *workspace* is a local Git working tree you imported with **Import Repository...**. Runnir stores its folder, its windows and its saved activity on your Mac. It never clones a repository and never changes your files when you import one.
+
+A workspace is linked to its GitHub repository through the `origin` remote of the working tree. If the sign-in cannot reach that repository, Runnir says what is missing and offers the one step that fixes it: connect, sign in again, give the app access to the repository, ask an owner to accept the app's new permissions, or ask for write access.
+
+### The Workspace Manager
+
+The Workspace Manager opens when no workspace window is open. Its **Workspaces** tab lists your recent workspaces; click one to open it (or to bring its window forward). The **...** menu of a row has:
+
+- **Open New Window**: a second window of the same workspace, with its own section. Both come back after you quit and open Runnir again.
+- **Locate / Grant Access...**: choose the folder again when it moved or macOS access needs to be renewed. Your saved workspace is kept.
+- **Remove Registration**: forgets the workspace and deletes its saved activity and local run history on this Mac. The repository's files stay.
+
+Closing a window does not remove its workspace. Open the Manager again with **Workspace Manager...** from the workspace name in the title bar, or **Open Workspace...** (⌘N).
+
+### Switching
+
+Press ⇧⌘O (**Open Quickly...**) to switch to another workspace, or choose it from the workspace name in the title bar.
+
+### The GitHub tab
+
+The Manager's **GitHub** tab lists the repositories of every account where the Runnir Desktop app is installed (and, with a token, those the token reaches), with search, an owner filter, **Starred** and, once you use Enterprise servers, **By Server**. A repository you have not cloned opens with its workflows and recent runs, and its workflows can be started from there.
+
+## Overview
+
+The Overview is the first screen of a workspace. From top to bottom:
+
+- **Favorite workflows** first. Add a workflow to your favorites from the workflow list; favorites stay on this Mac, up to a limit per workspace, and only files in `.github/workflows` can be favorites. Each workflow shows its latest GitHub run, and the selected workflow's last run is drawn as a pipeline of its jobs. Click a job to open its log.
+- **RECENT RUNS**, with **All runs** to open the Runs section.
+- **RUN MANUALLY**: your saved presets and the presets the repository shares, each with a **Run** button, and **New...** to start any workflow. See [Launch workflows](/docs/launch-workflows).
+- **SAVED**: the GitHub Actions minutes that [local runs](/docs/run-locally) saved, counting each job rounded up to a minute, as GitHub bills.
+
+If GitHub cannot be reached, the Overview shows the last data with its age and says that running workflows is unavailable until GitHub answers again; **Try Again** asks again.
+
+## Other sections
+
+- **Workflows** lists the workflows of the repository on GitHub. **Last run** opens the latest run, **Run...** starts the workflow by hand when it has a `workflow_dispatch` trigger, and the arrow opens it on GitHub.
+- **Runs** lists runs newest first, or grouped **By change** by pull request and commit. Search accepts words from the title, workflow, commit, branch, author, event or status, and `#` followed by a pull request number; every word has to match. Status chips narrow the list. See [Pipelines](/docs/pipelines).
+- **Secrets and Variables** holds the values [local runs](/docs/run-locally#secrets-and-variables) read.
+- **Workspace** shows the workflow files on your disk. Its **Editor** tab validates them offline with actionlint, marking lines with problems; you can edit and save a file there, and Runnir asks before unsaved changes would be lost. If the file changed on disk meanwhile, Runnir offers **Reload from Disk** or **Save Anyway**. Saving writes only inside the repository and commits nothing.
+
+## Saved activity and storage
+
+Runs, workflows and jobs are saved per workspace in a database on your Mac and shown as soon as a window opens, before GitHub answers; a line says how fresh they are. **Settings › Storage** shows what each workspace keeps, with **Clear Cache...** (local run history, presets, favorites and your sign-in stay) and **Delete...**. Job logs are kept only if you turn on **Keep job logs on this Mac**, up to 100 MB per workspace.
+
+<Callout type="info">
+Saved activity has been checked against a local fake GitHub Enterprise server, not yet against github.com with a signed build or after a power loss.
+</Callout>

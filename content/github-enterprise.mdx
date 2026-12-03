@@ -1,0 +1,39 @@
+---
+title: GitHub Enterprise
+description: Use Runnir with GitHub Enterprise Server or GitHub Enterprise Cloud with data residency next to github.com.
+---
+
+# GitHub Enterprise
+
+<CheckedAgainst />
+
+Runnir can work with your company's GitHub server at the same time as github.com. A repository belongs to the server its `origin` remote names.
+
+<Callout type="warning">
+Enterprise support is implemented and tested against a fake Enterprise server on your own machine. It has not yet been verified against a real GitHub Enterprise Server.
+</Callout>
+
+## Add a server
+
+1. Open **Settings › Account**. Under **GitHub Enterprise** click **Add Enterprise Server...**.
+2. Fill in **Name** (for example `Company GitHub`), **Web URL** (`https://github.company.com`), **API URL** (`https://github.company.com/api/v3`, or `https://api.company.ghe.com` for data residency) and **Token**. Runnir does not derive one URL from the other.
+3. Create a [personal access token](/docs/github-access#sign-in-with-a-token) on that server first. For GitHub Enterprise Server 3.21 and later **Create Token on GitHub...** opens a pre-filled form; on older servers (and when Runnir cannot read the version) use a classic token with the `repo` scope.
+4. Click **Add**. Runnir checks the token against the API URL and stores the server only after GitHub accepted it.
+
+Enterprise servers sign in with a token only: the Runnir Desktop app is registered on github.com.
+
+## What it does
+
+- Working trees whose `origin` is on that server use it for workflows, runs, logs, starting and cancelling, and the pull request list.
+- The Manager's **GitHub** tab lists the repositories of every account, with the server's host on Enterprise rows; **By Server** groups them.
+- The [menu bar](/docs/menu-bar-and-notifications) and the Pull Requests window show pull requests from every server.
+- [Local runs](/docs/run-locally) of a working tree on that server fetch `uses:` actions from it. The token is not given to the run.
+- If one server cannot be reached, the others still work, and its notices name it.
+
+## Limits and safety
+
+- URLs must be `https`. Certificates are checked against macOS's trust store, so a company certificate authority installed in your Keychain works; there is no option to skip the check.
+- A token is sent only to its server's API address, and Runnir refuses redirects to another address.
+- A token is stored in your Keychain. **Remove...** deletes the server and its token. To change a server's URLs, remove it and add it again.
+- Up to 10 servers, names up to 60 characters.
+- A token an Enterprise server rejects never signs you out of github.com.

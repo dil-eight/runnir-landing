@@ -1,0 +1,66 @@
+---
+title: Getting started
+description: Install Runnir on your Mac, import a repository and connect GitHub.
+---
+
+# Getting started
+
+<CheckedAgainst />
+
+## What you need
+
+- A Mac with macOS 15 or newer.
+- A GitHub account, to start workflows and see runs. You can import a repository and check its workflows offline without one.
+- To run workflows on your Mac ([Run locally](/docs/run-locally)): OrbStack, Docker Desktop or Colima. Runnir never installs one for you.
+
+## Install
+
+1. Download `Runnir-<version>.dmg` (or the `.zip`) from the [latest release](https://github.com/dil-eight/runnir/releases). The release notes say that Runnir.app is signed with Developer ID and notarized by Apple.
+2. Open the disk image and drag **Runnir** onto **Applications**.
+3. Open Runnir from Applications. Keep it in the Applications folder: the [AI agent plugin](/docs/ai-agents) looks for it there, and Runnir cannot add a copy outside it to your login items.
+
+Runnir shows a splash, then the Workspace Manager.
+
+## Import a repository
+
+The Workspace Manager asks you to import a repository to begin: choose a local Git working tree. Click **Import Repository...** and pick the folder.
+
+Importing changes nothing in the repository. Runnir remembers the folder as a *workspace* and opens it on the Overview. If the folder is not a Git working tree, Runnir says so and registers nothing.
+
+## Answer the analytics question
+
+In the first workspace window Runnir asks whether to help improve it. **Basic Counts Only** sends anonymous counts with no identifier; **Share Usage Analytics** also counts which screens and actions you use, with a random identifier. You can change the answer at any time in **Settings › Privacy**. See [Privacy and security](/docs/privacy-and-security).
+
+## Connect GitHub
+
+At the bottom of the sidebar the GitHub row says **Not connected**. Click it to open the **Connect GitHub** sheet and follow [GitHub access](/docs/github-access). Until you connect, Runnir still works with local repositories and checks workflows offline.
+
+## Find your way around
+
+A workspace window has five sections in the sidebar:
+
+- **Overview**: favorite workflows, recent runs, saved presets and what local runs saved you.
+- **Workflows**: the workflows of the repository on GitHub.
+- **Runs**: every run, with search and a status filter.
+- **Secrets and Variables**: the values local runs use.
+- **Workspace**: the workflow files on your disk, the editor, and **Run Locally...**.
+
+Below them are your GitHub account, **Report a Bug...** and **Settings...**. Press ⌘K to search workflows, runs and settings, and ⇧⌘O (**Open Quickly...**) to switch workspace.
+
+## Start at login
+
+Runnir opens when you log in to your Mac, so pull request checks and notifications keep working after a restart. Turn this off in **Settings › Account** under **Startup**, with **Open Runnir at login**. If macOS asks you to allow Runnir in Login Items, **Open System Settings** takes you there.
+
+## Updates
+
+**Settings › About › Updates** has **Check for Updates**. With **Check for updates automatically** on, Runnir asks GitHub for its releases at launch and once a day, without your token. A new version shows as a card above your GitHub account; **Download** fetches it and **Update** installs it and opens Runnir again.
+
+<Callout type="warning">
+Updating from inside the app is built, but it is not yet verified between two signed releases. If it does not work for you, download the new version from the [releases page](https://github.com/dil-eight/runnir/releases).
+</Callout>
+
+## Next
+
+- [GitHub access](/docs/github-access)
+- [Workspaces and Overview](/docs/workspaces-and-overview)
+- [Run locally (Beta)](/docs/run-locally)

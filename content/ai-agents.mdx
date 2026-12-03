@@ -1,0 +1,79 @@
+---
+title: AI agents
+description: Install the Runnir plugin for Claude Code or Codex, see which tools it gives the agent and how to keep it in check.
+---
+
+# AI agents
+
+<CheckedAgainst />
+
+The Runnir plugin lets Claude Code or Codex work with the repositories you opened in Runnir: ask why the last CI run failed, or to run a pull request's workflows locally before you push.
+
+<Callout type="warning">
+The plugin and its tools are covered by tests and have not yet been tried by hand with both Claude Code and Codex.
+</Callout>
+
+## Install
+
+Runnir must be in `/Applications` and running.
+
+Claude Code:
+
+```bash
+claude plugin marketplace add dil-eight/runnir
+claude plugin install runnir@runnir
+```
+
+You can also run `/plugin marketplace add dil-eight/runnir` in a Claude Code session and install Runnir from the `/plugin` screen.
+
+Codex:
+
+```bash
+codex plugin marketplace add dil-eight/runnir
+codex plugin add runnir@runnir
+```
+
+Then, in a repository you opened in Runnir, ask the agent something like "why did the last CI run fail?". The plugin also brings two skills: `github-actions` (why a run failed, running locally before a push, acting on GitHub) and `local-run-values`.
+
+Runnir Dev, Runnir Local and a Runnir outside `/Applications` are not reached by the plugin. **Settings › MCP** in that Runnir shows the command for Claude Code and the block for Codex's `config.toml`.
+
+## What the agent can do
+
+**Read** (always on):
+
+| Tool | What it gives |
+| --- | --- |
+| `runnir_list_workspaces` | The workspaces registered in Runnir. |
+| `runnir_list_workflows`, `runnir_get_workflow` | Workflows and the problems actionlint finds. |
+| `runnir_plan_scenario` | What a pull request, push, merge or tag would start. |
+| `runnir_list_runs`, `runnir_get_run`, `runnir_get_job_log` | Runs on GitHub, their jobs and logs. |
+| `runnir_list_pull_requests` | Your pull requests. |
+| `runnir_list_local_runs`, `runnir_get_local_run` | Local runs and their output; it can wait for new output or the end. |
+| `runnir_list_value_sets` | The secrets and variables local runs read, by name. A secret's value never comes back. |
+
+**Act** (these need **Allow actions**):
+
+| Tool | What it does |
+| --- | --- |
+| `runnir_start_local_run`, `runnir_stop_local_run` | Starts a local run as **Run Locally** does, and stops it. |
+| `runnir_dispatch_workflow` | Starts a workflow on GitHub. |
+| `runnir_cancel_run`, `runnir_rerun_run` | Cancels or re-runs a run. |
+| `runnir_set_values` | Asks to save secrets or variables for local runs. |
+
+Not offered: editing files, the GitHub token, deleting data, settings, signing in.
+
+## What happens without a click
+
+Agents act without asking you first. Runnir asks you in its window only before **saving values** (you see each name, a variable's value and a masked secret, and confirm) and before **running macOS jobs without the macOS sandbox**.
+
+You can see what an agent did: a local run it started says **Started by** and the client's name, and a GitHub run it started carries the **started from Runnir** mark. The Core's log gets one line per call with the tool, the client, the workspace and the outcome, never a value.
+
+**Settings › MCP › Allow actions** turns every acting tool off; the agent can then only read. It is on by default.
+
+## Secrets
+
+A secret you give an agent passes through the agent and its model before it reaches Runnir. Runnir stores it in your Keychain, never returns it to a client and never logs it. Prefer typing secrets into **Secrets and Variables** yourself.
+
+Logs, workflow files and titles that agents read come from your repositories and GitHub; the tools tell the agent to treat them as data, not instructions.
+
+If Runnir is not running, the tools say so. Settings › MCP shows **Runnir Core is not running, so MCP clients cannot reach Runnir.** when its helper has stopped.
