@@ -1,0 +1,32 @@
+---
+version: 0.1.0-alpha.5
+date: 2026-12-03
+tag: v0.1.0-alpha.5
+prerelease: true
+---
+
+Fixes found in review, and Runnir can now start with your Mac.
+
+## New
+
+- **Launch at login.** Runnir adds itself to your login items the first time it opens. Turn it off in Settings › Account › Startup. A choice you make is never overridden.
+
+## Fixed
+
+- **Signing in again after a stale error.** A late "unauthorized" answer for an old token no longer signs you out of a sign-in you made a moment later.
+- **Typing in the workflow editor.** Text you type while a file switch is asking, saving or checking is no longer lost: the switch waits and the editor keeps your text.
+- **Values for local runs.** Values you type while the Keychain is still saving stay as edits instead of being dropped.
+- **Workflow paths.** `**/` in a branch or path filter now matches zero or more folders, as GitHub does: `**/README.md` matches `README.md`, and `docs/**/*.md` matches `docs/README.md`.
+- **Moved repositories.** Opening another repository at a folder that an earlier repository moved away from no longer replaces the moved one's entry.
+- **Saving, creating and renaming workflow files** are refused when the repository folder was replaced underneath Runnir.
+- **Very long log lines.** A single log line over 1 MiB is left out with a note, and the rest of the log still loads.
+- **Larger value sets.** A local run can take the largest set the app allows: 100 secrets and 100 variables.
+
+## Safer local runs
+
+- A macOS job in the sandbox reads a Git folder outside the repository only when it belongs to the linked worktree you opened, or when you allow it.
+- A local run writes only in its own temporary space and your user cache folder.
+
+## Privacy
+
+- At **Usage analytics** (the highest level), job outcomes are counted. At the other two levels they are not, and a level change made just before a batch goes out is honoured. See [Privacy and security](/docs/privacy-and-security).

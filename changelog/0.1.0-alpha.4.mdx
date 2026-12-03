@@ -1,0 +1,22 @@
+---
+version: 0.1.0-alpha.4
+date: 2026-12-03
+tag: v0.1.0-alpha.4
+prerelease: true
+---
+
+Stays signed in, copies logs, and helps a first-time user past the empty screens.
+
+## New
+
+- **Staying signed in.** A GitHub sign-in lasts eight hours. Runnir now renews it with its refresh token instead of signing you out, and asks you to sign in again only when GitHub refuses the renewal. Without a network it keeps the sign-in and shows the offline state.
+- **Select and copy job logs.** The log is one text you can select across lines, and Copy takes the lines without their numbers. A Copy button in the log header copies the whole log of the job or step, not only the part on screen.
+- **Select and copy text from GitHub.** Errors, notices and check details can be selected and copied.
+- **Token setup.** One list of permissions builds the *Create Token* link, the checklist and the token check, so they always agree. GitHub Enterprise Server older than 3.21 gets the classic token form.
+- **Empty screens that say what is wrong.** No workflows, no runs, Actions turned off and a refused workflow list each say what is the matter and offer the next step.
+- **Run Locally is easier to find.** It is a button in the toolbar, and a card on Overview suggests it until you dismiss it.
+- **Other CI.** When Runnir sees a repository that uses a CI other than GitHub Actions, it offers an "I want *name* support" issue draft that contains only the CI name and the app version.
+
+## Updated
+
+- The bundled `act` uses OpenTelemetry 1.47.0, and its license notices are included in the third-party notices.
