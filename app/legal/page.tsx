@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegalShell } from "@/components/LegalShell";
+import { SiteShell } from "@/components/SiteShell";
 import { COMPANY } from "@/lib/content";
 import { social } from "@/lib/seo";
 import { DOC_NAMES, LEGAL, longDate, permalink, sha256 } from "@/lib/legal";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <LegalShell>
+    <SiteShell>
       <div className="mx-auto max-w-[720px] px-6 pb-24 pt-32 md:pt-40">
         <p className="text-xs font-semibold uppercase tracking-wider text-accent">Legal</p>
         <h1 className="mt-3 text-[34px] font-bold leading-tight tracking-tight text-fg md:text-[44px]">Legal documents and their versions</h1>
@@ -62,6 +62,6 @@ export default function Page() {
           </a>
         </p>
       </div>
-    </LegalShell>
+    </SiteShell>
   );
 }

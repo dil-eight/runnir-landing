@@ -1,5 +1,5 @@
 import { LegalArticle } from "@/components/LegalArticle";
-import { LegalShell } from "@/components/LegalShell";
+import { SiteShell } from "@/components/SiteShell";
 import { current } from "@/lib/legal";
 import { legalMetadata } from "@/lib/legal/meta";
 
@@ -9,8 +9,8 @@ export const metadata = legalMetadata(doc, "/terms");
 
 export default function Page() {
   return (
-    <LegalShell>
+    <SiteShell>
       <LegalArticle doc={doc} />
-    </LegalShell>
+    </SiteShell>
   );
 }

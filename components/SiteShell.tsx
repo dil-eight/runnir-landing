@@ -3,7 +3,7 @@ import { getLatestRelease } from "@/lib/release";
 import { Nav } from "./Nav";
 import { Footer } from "./Sections";
 
-export async function LegalShell({ children }: { children: ReactNode }) {
+export async function SiteShell({ children }: { children: ReactNode }) {
   const release = await getLatestRelease();
   return (
     <>

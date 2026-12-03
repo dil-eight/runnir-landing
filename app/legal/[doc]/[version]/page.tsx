@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { LegalArticle } from "@/components/LegalArticle";
-import { LegalShell } from "@/components/LegalShell";
+import { SiteShell } from "@/components/SiteShell";
 import { findVersion, LEGAL, permalink } from "@/lib/legal";
 import { legalMetadata } from "@/lib/legal/meta";
 
@@ -23,8 +23,8 @@ export default async function Page({ params }: { params: Params }) {
   const d = findVersion(doc, version);
   if (!d) notFound();
   return (
-    <LegalShell>
+    <SiteShell>
       <LegalArticle doc={d} />
-    </LegalShell>
+    </SiteShell>
   );
 }

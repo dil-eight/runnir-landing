@@ -1,0 +1,29 @@
+---
+version: 0.1.0-alpha.1
+date: 2026-11-30
+tag: v0.1.0-alpha.1
+prerelease: true
+---
+
+The first public build: a native macOS app, signed with Developer ID and notarized, for working with GitHub Actions from one window and the menu bar. It is an alpha, so expect rough edges.
+
+## What is in it
+
+- **GitHub sign-in.** Sign in with the device code of the Runnir Desktop GitHub App, or with a personal access token that Runnir checks first. The token lives only in the macOS Keychain.
+- **Workspaces.** Import a local clone; Runnir never clones a repository and writes nothing into it. Several windows per workspace come back after a restart, and **⇧⌘O** switches workspaces. The Workspace Manager's GitHub tab lists the repositories of every account where the app is installed, with search, an owner filter and stars.
+- **Overview.** Favorite workflows, each workflow's latest run, the last run as a pipeline of its jobs, recent runs, saved launches, and the GitHub Actions minutes your local runs saved. The last data stays on screen, with its age, when GitHub cannot be reached.
+- **Launch workflows.** Start a `workflow_dispatch` workflow with a branch, typed inputs checked before anything is sent, saved presets and one confirmation. Touch ID before sending is optional.
+- **Pipelines.** Runs update while they are active; open one for its jobs, steps and searchable job logs, then cancel or re-run it.
+- **Workflow editor.** Offline actionlint diagnostics with the line marked, saving inside the repository only, and a check before anything on disk is overwritten.
+- **Run locally (Beta).** Run what a pull request, a push, a merge or a tag would start, or the jobs you pick, with `act` on OrbStack, Docker Desktop or Colima, after a review and your confirmation. Output is live and bounded, and a run can be stopped. Jobs that need GitHub are marked *Only on GitHub* and never run locally.
+- **Menu bar and notifications.** Your open pull requests with their checks, **⌥⌘R** from any app, and macOS notifications for finished checks and local runs. Nothing goes through a server.
+- **GitHub Enterprise.** Servers next to github.com, each with its own token.
+- **AI agents.** MCP tools let Claude Code, Codex and other clients read and save the values of local runs after you confirm in Runnir. Secret values never come back.
+- **Anonymous counts.** The first launch and the Actions minutes saved are counted without an id, on by default, and off in Settings › Privacy; anything more needs your consent.
+- **Updates.** Runnir checks GitHub Releases for a newer version.
+
+## Not yet verified
+
+- GitHub Enterprise is tested with a local fake server, not yet against a real one.
+- Local runs were verified with small images, not yet with the full runner images.
+- The update itself had not yet been tried between two signed releases.
