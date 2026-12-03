@@ -20,3 +20,6 @@
 /legal/current.json
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=300
+
+/blog/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
