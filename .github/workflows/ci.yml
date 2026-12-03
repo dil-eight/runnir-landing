@@ -26,3 +26,11 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Check the export
         run: node scripts/check-export.mjs out
+      - name: Check internal links and anchors
+        run: node scripts/check-links.mjs out
+      - name: Check the blog feed
+        run: node scripts/check-rss.mjs out
+      - name: Check the changelog against GitHub Releases
+        run: node scripts/check-changelog.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

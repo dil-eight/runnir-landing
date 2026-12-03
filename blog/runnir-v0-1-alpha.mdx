@@ -1,0 +1,24 @@
+---
+title: Runnir is a native Mac app for GitHub Actions. Meet the alpha.
+description: Why we built Runnir, what the first alpha does today, and what is still unproven.
+date: 2026-12-03
+draft: true
+---
+
+Every "fix ci" commit costs the same three things: a push, a wait in the queue, and a failed run that tells you about a typo you could have found on your own machine. Runnir is a native macOS app that moves that loop to your Mac.
+
+## What it does
+
+- **Launch workflows without opening GitHub.** Pick a branch, fill in typed inputs that are checked before anything is sent, or start a saved launch in one click.
+- **Check workflows before you push.** Offline diagnostics point at the file and line, and **Run locally (Beta)** runs the jobs a pull request, a push or a tag would start, with [act](https://github.com/nektos/act) on the container engine you already have.
+- **Watch every pipeline.** One window for the runs of your workspaces, and a menu bar item for your open pull requests and their checks.
+
+Runnir is free, open source under Apache 2.0, and built by DIL EIGHT LLC. Your GitHub token stays in the macOS Keychain, nothing is cloned or written into your repositories, and the only counts it sends by default are anonymous: the first launch and the Actions minutes saved. See [Privacy and security](/docs/privacy-and-security) for exactly what leaves your Mac.
+
+## What is still unproven
+
+This is an alpha. Local runs are Beta: `act` runs a workflow close to GitHub but not the same way, and we have verified them with small images, not yet with the full runner images. GitHub Enterprise works against a test server, not yet a real one. Read the [changelog](/changelog) for what each release includes, and the [documentation](/docs) to get started.
+
+## Try it
+
+Download the latest build from the [home page](/) and follow [Getting started](/docs/getting-started).

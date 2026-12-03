@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && pagefind --site out --output-path out/_pagefind",
+    "build": "next build && node scripts/prune-export.mjs out && pagefind --site out --output-path out/_pagefind",
     "start": "next start",
     "lint": "tsc --noEmit"
   },
