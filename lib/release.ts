@@ -1,6 +1,9 @@
 import { REPO } from "./content";
 
-export type Release = { tag: string; downloadUrl: string; prerelease: boolean } | null;
+/** What the app does at a release and what is still planned: `docs/product/landing-status.json` at the release's tag. */
+export type ReleaseStatus = { works: string[]; planned: string[] };
+
+export type Release = { tag: string; downloadUrl: string; prerelease: boolean; status: ReleaseStatus | null } | null;
 
 type GhAsset = { name: string; browser_download_url: string };
 type GhRelease = { tag_name: string; draft: boolean; prerelease: boolean; assets: GhAsset[] };
@@ -33,7 +36,27 @@ export function pickRelease(releases: GhRelease[]): Release {
   const published = releases.filter((r) => !r.draft && macDownload(r));
   const chosen = published.find((r) => !r.prerelease) ?? published.find((r) => r.prerelease);
   if (!chosen) return null;
-  return { tag: chosen.tag_name, downloadUrl: macDownload(chosen)!.browser_download_url, prerelease: chosen.prerelease };
+  return { tag: chosen.tag_name, downloadUrl: macDownload(chosen)!.browser_download_url, prerelease: chosen.prerelease, status: null };
+}
+
+const isTexts = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string" && x.trim() !== "");
+
+/**
+ * The status file of the release's own tag, so the text always matches the build offered. A tag without
+ * the file, a failed request or a file of another shape gives null and the site's built-in text applies:
+ * this never fails the page.
+ */
+export async function getReleaseStatus(tag: string): Promise<ReleaseStatus | null> {
+  try {
+    const url = `https://raw.githubusercontent.com/${REPO}/${encodeURIComponent(tag)}/docs/product/landing-status.json`;
+    const res = await fetch(url, { next: { revalidate: 1800 } });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { works?: unknown; planned?: unknown };
+    if (!isTexts(data.works) || data.works.length === 0 || !isTexts(data.planned)) return null;
+    return { works: data.works, planned: data.planned };
+  } catch {
+    return null;
+  }
 }
 
 /** What the site offers to download; null when nothing is published yet. Cached for 30 minutes. */
@@ -60,5 +83,6 @@ export async function getLatestRelease(): Promise<Release> {
     return lookupFailed("invalid JSON from GitHub");
   }
   if (!Array.isArray(data)) return lookupFailed("GitHub did not answer with a list of releases");
-  return pickRelease(data);
+  const release = pickRelease(data);
+  return release ? { ...release, status: await getReleaseStatus(release.tag) } : null;
 }
