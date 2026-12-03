@@ -11,6 +11,7 @@ const files = {};
 
 for (const sub of ["logos", "screenshots"]) {
   const root = `public/press/${sub}`;
+  if (!fs.existsSync(root)) continue; // git does not keep an empty folder
   for (const f of fs.readdirSync(root).filter((f) => /\.(png|svg)$/.test(f))) {
     if (sub === "screenshots" && !press.screenshots.some((s) => s.file === f)) continue;
     files[`runnir-press-kit/${sub}/${f}`] = fs.readFileSync(path.join(root, f));
