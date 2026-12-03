@@ -22,6 +22,9 @@ export const NAV = [
   { href: "/#pipelines", label: "Pipelines" },
   { href: "/#menu-bar", label: "Menu bar" },
   { href: "/#open-source", label: "Open source" },
+  { href: "/docs", label: "Docs" },
+  { href: "/changelog", label: "Changelog" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export type Feature = {

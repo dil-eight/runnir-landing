@@ -23,6 +23,10 @@ pnpm build && pnpm start
 
 `lib/release.ts` reads the latest GitHub release **when the site is built**. With a `.dmg`/`.zip` asset the buttons link to it; otherwise they show an "In development" placeholder. If GitHub cannot be reached the build fails, so a published release never flips back to the placeholder and the previous deployment stays up. The site is rebuilt every hour (`.github/workflows/rebuild.yml`, which calls the Cloudflare Pages deploy hook stored in the secret `CLOUDFLARE_DEPLOY_HOOK`) and on a `repository_dispatch` of type `release-published`.
 
+## Documentation
+
+The documentation is Nextra 4 (docs theme) at `/docs`: MDX files in `content/` (`content/_meta.js` sets the order and the navbar items, `docs.css` the colors), rendered by `app/docs/`. Search is Pagefind: `pnpm build` runs `pagefind` on the exported `out/` and writes `out/_pagefind`, so search works only in a built site (`pnpm build`, then serve `out/`), not in `pnpm dev`. Every page has an "Edit this page" link to its file in this repository. `zod` is pinned in `package.json` because Nextra 4.6 does not work with zod 4.6.
+
 ## AI / SEO
 
 `/llms.txt`, `/llms-full.txt`, `/index.md` (the file `app/index.md/route.ts`), `robots.txt` (AI crawlers allowed), `sitemap.xml`, JSON-LD (WebSite, Organization, SoftwareApplication, FAQPage), OG image, security headers. Content lives in `lib/content.ts` and feeds the page, the markdown files and the structured data.

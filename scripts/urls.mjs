@@ -5,6 +5,8 @@ export const URLS = [
   { path: "/privacy", type: "text/html" },
   { path: "/terms", type: "text/html" },
   { path: "/legal", type: "text/html" },
+  { path: "/docs", type: "text/html" },
+  { path: "/_pagefind/pagefind.js", type: "javascript" },
   { path: "/legal/current.json", type: "application/json" },
   { path: "/legal/privacy/2026-11-07", type: "text/html" },
   { path: "/legal/privacy/2026-12-03", type: "text/html" },
