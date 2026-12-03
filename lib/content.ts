@@ -170,12 +170,35 @@ function downloadAnswer(release: Release) {
   return `Yes. Runnir ${release.tag} is available ${signed}.`;
 }
 
+/** "a, b and c": the entries of a status list as a phrase. */
+function phrase(items: string[]) {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+}
+
+/** Used until a release carries its own `docs/product/landing-status.json`. */
+const BUILT_STATUS = {
+  works: [
+    "running workflows with typed inputs and saved launches",
+    "offline actionlint validation",
+    "local runs with act",
+    "runs with their jobs and logs",
+    "cancel and re-run",
+    "the Overview of what a pull request starts",
+    "the menu bar with pull requests and runs across repositories",
+    "notifications",
+    "GitHub Enterprise servers",
+  ],
+  planned: ["automatic updates", "local runs checked with the full GitHub runner images"],
+};
+
 function statusAnswer(release: Release) {
-  const built =
-    "running workflows with typed inputs and saved launches, offline actionlint validation, local runs with act, runs with their jobs and logs, cancel and re-run, the Overview of what a pull request starts, the menu bar with pull requests and runs across repositories, notifications and GitHub Enterprise servers.";
+  const status = release?.status ?? BUILT_STATUS;
+  const built = `${phrase(status.works)}.`;
+  const planned = phrase(status.planned);
   if (!release)
-    return `Built for the first release: ${built} Still to come: the first signed build from a release tag, automatic updates and local runs checked with the full GitHub runner images.`;
-  return `${release.prerelease ? `In ${release.tag}` : "Available today"}: ${built} Still to come: automatic updates and local runs checked with the full GitHub runner images.`;
+    return `Built for the first release: ${built} Still to come: the first signed build from a release tag${planned ? `, ${planned}` : ""}.`;
+  const lead = release.prerelease ? `In ${release.tag}` : "Available today";
+  return planned ? `${lead}: ${built} Still to come: ${planned}.` : `${lead}: ${built}`;
 }
 
 /** The FAQ, with the answers that depend on what GitHub Releases offers. */
