@@ -1,0 +1,14 @@
+/* Nextra's theme in the site's colors: dark only, the same background and accent as the home page */
+:root {
+  --nextra-bg: 20, 22, 26;
+  --nextra-primary-hue: 223deg;
+  --nextra-primary-saturation: 100%;
+  --nextra-primary-lightness: 74%;
+  --nextra-navbar-height: 56px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nextra-navbar-height: 72px;
+  }
+}

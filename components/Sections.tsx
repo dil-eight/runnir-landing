@@ -75,7 +75,9 @@ export function Footer() {
   const links = [
     { href: REPO_URL, label: "GitHub" },
     { href: RELEASES_URL, label: "Releases" },
-    { href: `${REPO_URL}/tree/main/docs`, label: "Docs" },
+    { href: "/docs", label: "Docs", internal: true },
+    { href: "/changelog", label: "Changelog", internal: true },
+    { href: "/blog", label: "Blog", internal: true },
     { href: `${REPO_URL}/blob/main/CONTRIBUTING.md`, label: "Contributing" },
     { href: `${REPO_URL}/blob/main/SECURITY.md`, label: "Security" },
   ];
@@ -96,7 +98,7 @@ export function Footer() {
           <ul className="flex flex-wrap justify-center gap-x-7 gap-y-2 text-[13px] text-fg">
             {links.map((l) => (
               <li key={l.label}>
-                <a href={l.href} target="_blank" rel="noopener" className="hover:text-accent">
+                <a href={l.href} {...("internal" in l ? {} : { target: "_blank", rel: "noopener" })} className="hover:text-accent">
                   {l.label}
                 </a>
               </li>
