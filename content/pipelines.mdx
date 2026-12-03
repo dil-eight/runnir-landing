@@ -1,0 +1,44 @@
+---
+title: Pipelines
+description: See what a pull request or a push will start, follow a run, read the log of a failed step, cancel and re-run.
+---
+
+# Pipelines
+
+<CheckedAgainst />
+
+## What a pull request will start
+
+Before you push, Runnir can tell you which workflows GitHub would start. Open **Run Locally...** and choose a **Scenario**: a **Pull request**, a **Push**, a **Merge into** a branch, a **Tag**, **Manual** or **Schedule**. The review lists the workflows and jobs the scenario starts, with branch and path filters read as GitHub reads them and the number of files changed against the base. Workflows that stay out are under **NOT IN THIS SCENARIO**, each with the reason. If nothing reacts, the review says so, for example **Nothing runs on a pull request into main**.
+
+You do not have to run anything: close the review to just look. From there you can also [run those workflows locally](/docs/run-locally). AI agents get the same answer from `runnir_plan_scenario` ([AI agents](/docs/ai-agents)).
+
+## Follow a run
+
+Runs on GitHub appear in **Runs** and, for a few, on the Overview. A run that is active is read again every 20 seconds and shows **Live · updating every 20 s**; otherwise Runnir reads every 5 minutes. The reload button reads runs from GitHub again now.
+
+- **List** shows runs newest first; **By change** groups them by pull request and commit. A run on an older commit of a pull request that a newer push replaced is marked **Superseded by ...**.
+- Search words from the title, workflow, commit, branch, author, event or status, or `#` and a pull request number; add `branch:`, `author:` or `after:` to narrow it. Search works on saved runs, offline too. **Not found? Search GitHub…** looks further back, and **Search deeper** goes through every run GitHub keeps. The filter button narrows by status, or to the runs started from Runnir.
+- Open a run to see its jobs as a pipeline: columns follow `needs`, and a matrix shows as one job with its count (`name ×N`). A skipped job says why: a job it needs that failed, or the `if:` condition that was false for the event. **Select a job to read its log.**
+
+## The log of a failed step
+
+Click a job, then a step, to read its log. Runnir shows the end of the step, or **Show Whole Job**; search with **Previous match** and **Next match**, and **Wrap** long lines. While the job runs the log follows it. Runnir reads at most the last 2 MiB of a log. A log GitHub has expired says **No log available · expired**, and **On GitHub** opens the job there. With **Keep job logs on this Mac** on in Settings › Storage, finished jobs open offline.
+
+## Cancel and re-run
+
+In an open run:
+
+- **Cancel Run** stops the jobs that are still running and marks the run cancelled.
+- **Re-run** starts a new attempt of a finished run. **More re-run choices** has **Re-run every job**, **Re-run the failed and cancelled jobs** and, on a job, **Re-run job** (the job and the jobs that need it).
+
+Each action asks for one confirmation that names the run, and Runnir sends the request once: it is never retried on an unclear answer, so check the run before trying again. Cancelling and re-running need write access to the repository.
+
+<Callout type="warning">
+Cancel and re-run are covered by tests against a fake GitHub and not yet by a controlled run against github.com.
+</Callout>
+
+## Related
+
+- [Launch workflows](/docs/launch-workflows) starts a workflow; the run appears here with a **started from Runnir** mark.
+- [Menu bar and notifications](/docs/menu-bar-and-notifications) watches failing and running runs for you.

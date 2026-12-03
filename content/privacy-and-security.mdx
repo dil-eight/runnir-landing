@@ -1,0 +1,52 @@
+---
+title: Privacy and security
+description: Where Runnir keeps your credentials, what its analytics count and how to turn them off, and why it does not use the App Sandbox.
+---
+
+# Privacy and security
+
+<CheckedAgainst />
+
+This page is a summary. The binding text is the [Privacy Policy](/privacy).
+
+## Credentials
+
+- Your GitHub sign-in, tokens for Enterprise servers and the values you save for local runs live only in the macOS Keychain, and in the memory of Runnir's helper while you are signed in. They are never written to files or logs.
+- Runnir never sees your GitHub password and embeds no client secret.
+- A build signed with its provisioning profile keeps them in the data protection keychain, readable by that app alone, so macOS does not ask for your login password item by item.
+- **Sign Out** removes a sign-in from the Keychain. Revoke the authorization on GitHub to end it there too ([GitHub access](/docs/github-access#sign-out)).
+
+## What Runnir changes
+
+- Importing a repository changes nothing in it. The editor writes only workflow files you save, create or rename, inside the repository, and nothing is committed.
+- Changes on GitHub (starting, cancelling, re-running, approving) need your confirmation each time and are never retried automatically. The one exception is what you allow [AI agents](/docs/ai-agents) to do with **Allow actions**.
+- [Local runs](/docs/run-locally) start only after you confirm that you trust the workflow. They never get the Docker socket, your home folder, your GitHub token or your environment.
+
+## Analytics
+
+Runnir counts a little, at one of three levels. Change it any time in **Settings › Privacy**:
+
+| Level | What is counted |
+| --- | --- |
+| **Off** | Nothing is counted or sent. |
+| **Basic counts** | That Runnir was installed, and how many minutes local runs and cancelled runs saved. No identifier. On by default; the first window tells you so. |
+| **Usage analytics** | Basic counts, plus which screens, panels and actions you use and how runs and syncs turn out, with a random identifier not linked to you, your Mac or GitHub. Only if you agree. |
+
+Runnir never sends code, repository, workflow or branch names, paths, logs or anything you type. Counts leave once a day with no time finer than the day, to PostHog in the United States, and only from builds of a release tag: a build you compile yourself sends nothing. **What is sent** in Settings › Privacy shows what is waiting. The **Analytics ID** (usage level only) can be copied to ask for your data to be deleted.
+
+The details are in [analytics and crash reporting](https://github.com/dil-eight/runnir/blob/main/docs/product/analytics-and-crash-reporting.md).
+
+## Other network requests
+
+- Update checks ask GitHub for Runnir's releases, without your token or any identifier; you can turn them off in **Settings › About**.
+- Runnir talks to GitHub (or your Enterprise server) for your repositories, and downloads images and actions when you run locally.
+- **Report a Bug...** shows the app, helper and macOS versions it will fill in, then opens a new issue in your browser. Nothing is sent before you submit it, and nothing from your repositories goes in.
+- Notifications come from your Mac, not a server.
+
+## Why Runnir does not use the App Sandbox
+
+Runnir is distributed outside the Mac App Store, signed with Developer ID, with the hardened runtime and notarization, and without the App Sandbox. Local runs need your container engine, whose socket the sandbox refuses, and every program Runnir starts would inherit the sandbox. Instead Runnir limits itself: it reads only inside the folders you choose, never follows symbolic links out of them, bounds every read, keeps credentials in the Keychain and asks before running code or changing anything on GitHub. See [ADR 0005](https://github.com/dil-eight/runnir/blob/main/docs/decisions/0005-developer-id-without-app-sandbox.md).
+
+## Reporting a vulnerability
+
+Follow [SECURITY.md](https://github.com/dil-eight/runnir/blob/main/SECURITY.md).

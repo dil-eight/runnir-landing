@@ -1,0 +1,39 @@
+---
+title: Menu bar and notifications
+description: Your pull requests and failing runs in the menu bar, a keyboard shortcut for them, and notifications from your Mac.
+---
+
+# Menu bar and notifications
+
+<CheckedAgainst />
+
+## The menu bar item
+
+Runnir puts its mark in the menu bar. It shows a red dot when a check failed and a teal one while checks run. Click it for two lists, **Pull requests** and **Runs**:
+
+- **Pull requests**: the pull requests you opened, with their GitHub Actions CI, and the ones closed in the last day, labelled **Merged** or **Closed**. **Remove from this list** hides one; **Show Removed** brings the hidden ones back.
+- **Runs**: the failed and running runs of the repositories of your workspaces and of repositories you starred. A row opens the run.
+
+Only repositories your sign-in reaches are searched. With the Runnir Desktop app, those are the repositories where it is installed, and the list says so; **Manage Repository Access...** adds more. Pull requests from every account you are signed in to are shown, including [Enterprise servers](/docs/github-enterprise).
+
+Without an account the list asks you to connect: **Connect GitHub…** or **Add Enterprise Server…**. Its buttons open Runnir, open the list in its own window (**Open Pull Requests Window** or **Open Runs Window**) and open Settings; the refresh button reads again.
+
+## The shortcut
+
+⌥⌘R opens the same list in a window from any app. In **Settings › Pull Requests** you can turn it off (**Open the Pull Requests window with a shortcut**), click the shortcut to record another one (it needs Command, Control or Option with a key), or **Reset** it. If another shortcut already uses the keys, Runnir says which one and keeps the current shortcut.
+
+## Notifications
+
+**Settings › Notifications** chooses what your Mac tells you about:
+
+- **Pull request checks**: when the checks of a pull request you opened finish.
+- **Local runs**: when a run with act on this Mac finishes or fails.
+- **Notify about**: **Failures and successes**, or **Failures only**.
+
+Notifications are sent by your Mac only; nothing goes through a server. macOS asks once whether Runnir may show them. If you said no, Settings shows **macOS has notifications from Runnir turned off.** and **Open System Settings…**.
+
+The bell in a workspace window lists what Runnir notified you about, with **Mark all as read**; opening a notification marks it read in every window. **Notification Settings…** is in the same panel.
+
+## Keep it running
+
+Notifications and the menu bar list need Runnir to be running. It opens at login by default (**Settings › Account › Startup › Open Runnir at login**).

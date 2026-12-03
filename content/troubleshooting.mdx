@@ -1,0 +1,85 @@
+---
+title: Troubleshooting
+description: Common Runnir problems and what to do about them.
+---
+
+# Troubleshooting
+
+<CheckedAgainst />
+
+If your problem is not here, use **Report a Bug...** in the sidebar: it opens a new issue on GitHub with your Runnir, helper and macOS versions filled in. Do not paste private repository content into it.
+
+## Sign-in and repositories
+
+**GitHub does not accept this token: it may be mistyped, expired or revoked.**
+Check that you pasted the whole token, then create a new one with **Create Token on GitHub...** ([GitHub access](/docs/github-access#sign-in-with-a-token)).
+
+**GitHub is limiting requests. Try again in a moment.**
+GitHub's rate limit. Wait; saved runs and search still work.
+
+**My repository is missing from the GitHub tab, or a workflow list is empty.**
+With the Runnir Desktop sign-in Runnir sees only repositories where the app is installed. Open **Settings › Account › Manage Repository Access...** and add it. If an owner of an organization has to accept the app's new permissions, Runnir says which ones are waiting.
+
+**I cannot start, cancel or re-run a workflow.**
+These need write access to the repository, and Actions: Read and write for a token. Runnir says which one is missing. A workflow also needs a `workflow_dispatch` trigger on the branch you chose: **This workflow has no workflow_dispatch trigger on ...**
+
+**Signed in, but GitHub cannot be reached right now.**
+Runnir keeps your sign-in and shows saved data. It recovers by itself when the network returns; **Retry** tries now.
+
+## Workspaces
+
+**Locate this repository**
+The folder is missing or macOS access to it needs to be renewed; your saved workspace is kept. Click **Locate / Grant Access...** and choose the folder.
+
+**This folder is not a Git working tree. Choose a folder containing a .git marker.**
+Runnir registers nothing. Import the folder that contains `.git`.
+
+**Saved data of this workspace was recovered.**
+Runnir found a damaged database and restored what it could; local runs are restored. **Show Recovery Copies** opens the copies, and **Settings › Storage › Delete Recovery Copies…** removes them.
+
+**Runnir Core is not running / Restart Core**
+Runnir's helper process stopped. Click **Restart Core**. **Show Log** opens its diagnostics; the logs are in `~/Library/Logs/Runnir`.
+
+**The saved session could not be read. Workspaces were restored from a backup; windows were not reopened.**
+Runnir could not read its window state, so your workspaces came back without their windows. Open them again from the Workspace Manager. If it cannot continue at all, **Back Up and Reset...** keeps the unreadable file as a backup and deletes no repository files, Keychain items or workspace data.
+
+## Run locally
+
+**The engine "is not running or does not answer".**
+Start OrbStack, Docker Desktop or Colima yourself (**Open** next to the engine in **Settings › Tools** can do it), then **Recheck**. Runnir never starts an engine.
+
+**A job fails locally and passes on GitHub.**
+Local runs are Beta. See [known differences](/docs/run-locally#known-differences-from-github); check how the job ran on GitHub before changing the workflow.
+
+**A job is marked Only on GitHub, or not supported.**
+It needs GitHub itself (for example Dependency Review, attestations or Pages deploys), or uses a matrix `runs-on`. It is never run locally.
+
+**A secret is empty in a local run.**
+Runnir gives a run only the values you set for it. Add them in **Secrets and Variables**, or type them in the review. `GITHUB_TOKEN` is empty unless you set it.
+
+**A macOS job cannot do what it does on my Mac.**
+It runs in the macOS sandbox: no home folder outside the repository and no Keychain. For one run, **Run them without the sandbox, for this run only** lifts it after a warning.
+
+## Notifications, shortcut and login
+
+**No notifications.**
+macOS may have turned them off: **Settings › Notifications** shows **macOS has notifications from Runnir turned off.** with **Open System Settings…**. Check that **Pull request checks** or **Local runs** is on, and whether **Failures only** hides what you expected.
+
+**The ⌥⌘R shortcut does nothing.**
+Check **Settings › Pull Requests**: it may be off, or another shortcut may use the keys. Runnir says which one.
+
+**Runnir does not start at login.**
+**Settings › Account › Startup**: if macOS is waiting for you to allow Runnir in Login Items, **Open System Settings**. A copy of Runnir outside the Applications folder cannot be added; move it there.
+
+## Updates
+
+**Couldn't check for updates.**
+Runnir could not reach GitHub. Try **Check for Updates** in **Settings › About** later, or download the new version from the [releases page](https://github.com/dil-eight/runnir/releases).
+
+## AI agents
+
+**The agent says it cannot reach Runnir.**
+Runnir must be running and installed in `/Applications`. If **Settings › MCP** shows that Runnir Core is not running, restart the Core. Builds outside `/Applications` need the command shown in Settings › MCP.
+
+**The agent can read but not start anything.**
+**Settings › MCP › Allow actions** is off.
