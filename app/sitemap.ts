@@ -13,3 +13,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/legal`, lastModified, changeFrequency: "yearly", priority: 0.2 },
   ];
 }
+
+export const dynamic = "force-static";

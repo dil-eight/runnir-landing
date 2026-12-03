@@ -8,16 +8,13 @@ export type Release = { tag: string; downloadUrl: string; prerelease: boolean; s
 type GhAsset = { name: string; browser_download_url: string };
 type GhRelease = { tag_name: string; draft: boolean; prerelease: boolean; assets: GhAsset[] };
 
-// During `next build` and `next dev` there is no previously generated page to fall back to
-const CAN_THROW = process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build";
-
 /**
- * GitHub failed (rate limit, outage, network). In production this throws: ISR then keeps serving the
- * last page it generated, with the last known download link, and retries on the next revalidation.
- * Treating the error as "no release" would flip a published release back to "In development".
+ * The site is built from this lookup, so a failed lookup must not publish a page without the download:
+ * the build fails, Cloudflare keeps serving the previous deployment, and the next scheduled build retries.
+ * For a local build with no network, set RELEASE_LOOKUP_OPTIONAL=1 to get the "In development" placeholder.
  */
 function lookupFailed(reason: string): Release {
-  if (CAN_THROW) throw new Error(`Latest release lookup failed: ${reason}`);
+  if (process.env.RELEASE_LOOKUP_OPTIONAL !== "1") throw new Error(`Latest release lookup failed: ${reason}`);
   console.warn(`Latest release lookup failed (${reason}); showing the download placeholder`);
   return null;
 }
@@ -49,7 +46,7 @@ const isTexts = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) =
 export async function getReleaseStatus(tag: string): Promise<ReleaseStatus | null> {
   try {
     const url = `https://raw.githubusercontent.com/${REPO}/${encodeURIComponent(tag)}/docs/product/landing-status.json`;
-    const res = await fetch(url, { next: { revalidate: 1800 } });
+    const res = await fetch(url);
     if (!res.ok) return null;
     const data = (await res.json()) as { works?: unknown; planned?: unknown };
     if (!isTexts(data.works) || data.works.length === 0 || !isTexts(data.planned)) return null;
@@ -59,7 +56,7 @@ export async function getReleaseStatus(tag: string): Promise<ReleaseStatus | nul
   }
 }
 
-/** What the site offers to download; null when nothing is published yet. Cached for 30 minutes. */
+/** What the site offers to download, as of this build; null when nothing is published yet. */
 export async function getLatestRelease(): Promise<Release> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
@@ -70,7 +67,7 @@ export async function getLatestRelease(): Promise<Release> {
   let res: Response;
   try {
     // `releases/latest` leaves out pre-releases, and the first builds are alphas.
-    res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers, next: { revalidate: 1800 } });
+    res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers });
   } catch (e) {
     return lookupFailed(e instanceof Error ? e.message : String(e));
   }

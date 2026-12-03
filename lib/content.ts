@@ -1,6 +1,6 @@
 import type { Release } from "./release";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://runnir.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.runnir.com").replace(/\/$/, "");
 export const REPO = "dil-eight/runnir";
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
