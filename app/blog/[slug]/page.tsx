@@ -6,6 +6,7 @@ import { longDay } from "@/lib/changelog";
 import { Mdx } from "@/lib/mdx";
 import { OG_IMAGE } from "@/lib/seo";
 import { NAME } from "@/lib/content";
+import { JsonLd, postLd } from "@/lib/jsonld";
 
 export const dynamicParams = false;
 
@@ -38,6 +39,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!post) notFound();
   return (
     <SiteShell>
+      <JsonLd data={postLd(post.title, post.description, post.slug, post.date)} />
       <article className="mx-auto max-w-[720px] px-6 pb-24 pt-32 md:pt-40">
         <p className="text-xs font-semibold uppercase tracking-wider text-accent">
           <a href="/blog" className="hover:underline">

@@ -1,5 +1,8 @@
 import { COMPANY, COMPANY_EMAIL, DESCRIPTION, FEATURES, REPO_URL, RELEASES_URL, SITE_URL, TRUST, downloadNote, faq, featureStatus } from "./content";
 import { getLatestRelease, type Release } from "./release";
+import { blogMarkdown, changelogMarkdown, demoteHeadings, loadDocs, pressMarkdown } from "./site-content";
+import { loadChangelog, longDay } from "./changelog";
+import { loadPosts } from "./blog";
 
 export function downloadLine(r: Release) {
   return r
@@ -35,11 +38,46 @@ ${TRUST.map((t) => `- **${t.title}**: ${t.body}`).join("\n")}
 
 ${faq(release).map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
+## Documentation, changelog and blog
+
+- Documentation: ${SITE_URL}/docs
+- Changelog: ${SITE_URL}/changelog
+- Blog: ${SITE_URL}/blog (feed: ${SITE_URL}/blog/rss.xml)
+- Press kit: ${SITE_URL}/press
+- Everything in one file: ${SITE_URL}/llms-full.txt
+
 ## Legal
 
 - Privacy Policy: ${SITE_URL}/privacy
 - Terms of Use: ${SITE_URL}/terms
 - All versions: ${SITE_URL}/legal
+`;
+}
+
+/** llms-full.txt: the home page, every documentation page, the changelog, the blog and the press facts. */
+export async function fullText() {
+  const docs = await loadDocs();
+  const posts = blogMarkdown();
+  return `${await pageMarkdown()}
+---
+
+# Runnir documentation
+
+${docs.map((d) => `## ${d.title}\n\nSource: ${d.url}\n\n${demoteHeadings(d.body.replace(/^# .*\n+/, ""))}`).join("\n\n---\n\n")}
+
+---
+
+# Runnir changelog
+
+Every release, newest first. ${SITE_URL}/changelog
+
+${changelogMarkdown()}
+${posts ? `\n---\n\n# Runnir blog\n\n${posts}\n` : ""}
+---
+
+# Press
+
+${pressMarkdown()}
 `;
 }
 
@@ -55,13 +93,24 @@ Runnir is a native SwiftUI macOS app with a portable Go Core, developed and prom
 
 - [Runnir home page](${SITE_URL}/): product overview, features and FAQ
 - [Home page as Markdown](${SITE_URL}/index.md): the same content in plain Markdown
-- [Full text for LLMs](${SITE_URL}/llms-full.txt): complete content in one file
+- [Full text for LLMs](${SITE_URL}/llms-full.txt): home page, documentation, changelog and blog in one file
+
+## Documentation
+
+${(await loadDocs()).map((d) => `- [${d.title}](${d.url}): ${d.description}`).join("\n")}
+
+## Changelog and blog
+
+- [Changelog](${SITE_URL}/changelog): ${loadChangelog().length} releases, latest ${loadChangelog()[0].tag} (${longDay(loadChangelog()[0].date)})
+- [Blog](${SITE_URL}/blog): announcements and notes${loadPosts().length ? `, ${loadPosts().length} posts` : ""}
+- [Blog feed](${SITE_URL}/blog/rss.xml): RSS 2.0
+- [Press kit](${SITE_URL}/press): descriptions, facts, logos and screenshots
 
 ## Project
 
 - [Source code on GitHub](${REPO_URL}): repository, issues and discussions
 - [Releases](${RELEASES_URL}): downloadable builds, once published
-- [Documentation](${REPO_URL}/tree/main/docs): architecture, product specification and design notes
+- [Repository documentation](${REPO_URL}/tree/main/docs): architecture, product specification and design notes
 - [README](${REPO_URL}#readme): current status and development instructions
 - [Contributing](${REPO_URL}/blob/main/CONTRIBUTING.md): how to contribute
 - [Security policy](${REPO_URL}/blob/main/SECURITY.md): how to report vulnerabilities

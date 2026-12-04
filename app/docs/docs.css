@@ -13,10 +13,14 @@
   }
 }
 
-/* The sidebar sticks below the navbar. At full viewport height the site footer, which is taller than Nextra's own,
-   pushes it up when the page is scrolled to the end and hides the first entries. Sized to its content it stays put. */
+/* The sidebar sticks below the navbar at the height of the window. The site footer is taller than Nextra's own and
+   would push it up at the end of the page; a negative bottom margin as tall as the sidebar lets the footer cover
+   it instead. */
 .nextra-sidebar {
-  height: auto !important;
-  align-self: flex-start;
-  max-height: calc(100dvh - var(--nextra-navbar-height));
+  margin-bottom: calc(-1 * (100dvh - var(--nextra-navbar-height)));
+}
+
+footer {
+  position: relative;
+  z-index: 10;
 }
