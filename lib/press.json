@@ -11,5 +11,10 @@
     { "label": "Website", "value": "https://www.runnir.com" }
   ],
   "contact": "support@dil8.io",
-  "screenshots": []
+  "screenshots": [
+    { "file": "overview.png", "caption": "Overview: what a pull request into main would start, workflow by workflow and job by job." },
+    { "file": "run-locally.png", "caption": "Run locally (Beta): choose workflows and jobs, see what runs on this Mac and what only runs on GitHub." },
+    { "file": "secrets-and-variables.png", "caption": "Secrets and variables a workflow reads, kept in the macOS Keychain." },
+    { "file": "tools.png", "caption": "Settings, Tools: act and the container engine Runnir found. It never installs anything by itself." }
+  ]
 }
