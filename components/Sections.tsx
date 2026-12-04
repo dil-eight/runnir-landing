@@ -92,12 +92,12 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-line bg-bg">
-      <div className="container-x flex flex-col items-center gap-6 py-7 md:flex-row md:justify-between">
+      <div className="container-x flex flex-col items-center gap-5 py-7 md:items-start">
         <a href="/" aria-label="Runnir home">
           <Image src="/brand/logo-horizontal-light.png" alt="Runnir" width={92} height={35} className="h-[35px] w-auto" />
         </a>
         <nav aria-label="Project">
-          <ul className="flex flex-wrap justify-center gap-x-7 gap-y-2 text-[13px] text-fg">
+          <ul className="flex flex-wrap justify-center gap-x-7 gap-y-2 text-[13px] text-fg md:justify-start">
             {links.map((l) => (
               <li key={l.label}>
                 <a href={l.href} {...("internal" in l ? {} : { target: "_blank", rel: "noopener" })} className="hover:text-accent">
@@ -107,7 +107,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <p className="text-center text-[13px] text-fg-2 md:text-right">
+        <p className="text-center text-[13px] text-fg-2 md:text-left">
           Developed and promoted by <span className="text-fg">{COMPANY}</span>
         </p>
       </div>
