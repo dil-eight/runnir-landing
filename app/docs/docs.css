@@ -12,23 +12,3 @@
     --nextra-navbar-height: 72px;
   }
 }
-
-/* The sidebar sticks below the navbar at the height of the window and never changes while the page scrolls. The site
-   footer is taller than Nextra's own and would push it up at the end of the page, so the sidebar takes no room of its
-   own (negative bottom margin as tall as itself), and the footer starts to the right of it instead of below it. */
-.nextra-sidebar {
-  margin-bottom: calc(-1 * (100dvh - var(--nextra-navbar-height)));
-}
-
-@media (min-width: 768px) {
-  footer {
-    transition: margin-left 150ms ease-in-out;
-  }
-  /* the width of the sidebar: 16rem, or 5rem when it is collapsed (Nextra's own classes) */
-  body:has(.nextra-sidebar.x\:sticky.x\:w-64) footer {
-    margin-left: 16rem;
-  }
-  body:has(.nextra-sidebar.x\:sticky.x\:w-20) footer {
-    margin-left: 5rem;
-  }
-}
