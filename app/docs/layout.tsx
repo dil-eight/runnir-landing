@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Layout, Navbar } from "nextra-theme-docs";
 import { getPageMap } from "nextra/page-map";
 import { DownloadButton } from "@/components/DownloadButton";
-import { Footer } from "@/components/Sections";
 import { REPO_URL } from "@/lib/content";
 import { getLatestRelease } from "@/lib/release";
 import "nextra-theme-docs/style.css";
@@ -27,7 +26,7 @@ export default async function DocsLayout({ children }: { children: React.ReactNo
           </div>
         </Navbar>
       }
-      footer={<Footer />}
+      footer={null}
       docsRepositoryBase={SITE_REPO_FILES}
       editLink="Edit this page"
       sidebar={{ defaultMenuCollapseLevel: 1 }}
