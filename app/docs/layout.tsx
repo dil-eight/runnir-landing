@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Layout, Navbar } from "nextra-theme-docs";
 import { getPageMap } from "nextra/page-map";
 import { DownloadButton } from "@/components/DownloadButton";
-import { SidebarAboveFooter } from "@/components/docs/SidebarAboveFooter";
 import { Footer } from "@/components/Sections";
 import { REPO_URL } from "@/lib/content";
 import { getLatestRelease } from "@/lib/release";
@@ -36,7 +35,6 @@ export default async function DocsLayout({ children }: { children: React.ReactNo
       feedback={{ content: null }}
       nextThemes={{ defaultTheme: "dark", forcedTheme: "dark" }}
     >
-      <SidebarAboveFooter />
       {children}
     </Layout>
   );
