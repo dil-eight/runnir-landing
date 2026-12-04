@@ -15,9 +15,21 @@ description: Install Runnir on your Mac, import a repository and connect GitHub.
 
 ## Install
 
+### Download
+
 1. Download `Runnir-<version>.dmg` (or the `.zip`) from the [latest release](https://github.com/dil-eight/runnir/releases). The release notes say that Runnir.app is signed with Developer ID and notarized by Apple.
 2. Open the disk image and drag **Runnir** onto **Applications**.
 3. Open Runnir from Applications. Keep it in the Applications folder: the [AI agent plugin](/docs/ai-agents) looks for it there, and Runnir cannot add a copy outside it to your login items.
+
+### Homebrew
+
+If you use [Homebrew](https://brew.sh), install the same disk image from Runnir's own tap:
+
+```bash
+brew install --cask dil-eight/tap/runnir
+```
+
+Homebrew puts Runnir.app in Applications. The cask follows the latest GitHub release and is checked in the tap's repository by installing it and verifying the signature, notarization and bundle identifier. Update with `brew upgrade --cask runnir`. `brew uninstall --cask runnir` removes the app; add `--zap` to also delete Runnir's data on this Mac (workspaces, saved runs, caches and logs). Your GitHub sign-in stays in the macOS Keychain, so sign out in Runnir first if you want it gone.
 
 Runnir shows a splash, then the Workspace Manager.
 
@@ -54,6 +66,8 @@ Runnir opens when you log in to your Mac, so pull request checks and notificatio
 ## Updates
 
 **Settings › About › Updates** has **Check for Updates**. With **Check for updates automatically** on, Runnir asks GitHub for its releases at launch and once a day, without your token. A new version shows as a card above your GitHub account; **Download** fetches it and **Update** installs it and opens Runnir again.
+
+If you installed with Homebrew, `brew upgrade --cask runnir` updates it as well.
 
 <Callout type="warning">
 Updating from inside the app is built, but it is not yet verified between two signed releases. If it does not work for you, download the new version from the [releases page](https://github.com/dil-eight/runnir/releases).

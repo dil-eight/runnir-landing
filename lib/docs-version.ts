@@ -3,4 +3,4 @@
  * after going through each page (AGENTS.md of dil-eight/runnir, "Every v* tag comes with updated user documentation").
  */
 export const DOCS_VERSION = "v0.1.0-alpha.5";
-export const DOCS_CHECKED = "2026-12-03";
+export const DOCS_CHECKED = "2026-12-04";

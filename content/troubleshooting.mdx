@@ -73,6 +73,9 @@ Check **Settings › Pull Requests**: it may be off, or another shortcut may use
 
 ## Updates
 
+**Homebrew refuses to load the cask.**
+Homebrew 6 and newer asks you to trust a third-party tap before it loads anything from it. `brew install --cask dil-eight/tap/runnir` trusts that one cask. To use the short name `runnir`, first run `brew trust --cask dil-eight/tap/runnir`.
+
 **Couldn't check for updates.**
 Runnir could not reach GitHub. Try **Check for Updates** in **Settings › About** later, or download the new version from the [releases page](https://github.com/dil-eight/runnir/releases).
 
