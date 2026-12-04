@@ -16,9 +16,11 @@
 /* The sidebar sticks below the navbar at the height of the window and stays where it is while the page scrolls. The
    footer is taller than Nextra's own and would push it up at the end of the page, so the sidebar takes no room of
    its own (negative bottom margin as tall as itself). Where the footer comes into the window, the sidebar gets that
-   much shorter (--footer-overlap, set by SidebarAboveFooter), so the footer never covers its items. */
+   much shorter (--footer-overlap, set by SidebarAboveFooter), so the footer never covers its items. In a window too
+   short for the whole menu it moves up with the footer instead (--footer-shift). */
 .nextra-sidebar {
   height: calc(100dvh - var(--nextra-navbar-height) - var(--footer-overlap, 0px));
+  transform: translateY(calc(-1 * var(--footer-shift, 0px)));
   margin-bottom: calc(-1 * (100dvh - var(--nextra-navbar-height)));
   /* no animation on the height, it follows the scroll */
   transition-property: width, transform, opacity, visibility;
