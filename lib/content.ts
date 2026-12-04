@@ -104,6 +104,9 @@ export const TRUST = [
   { icon: "code", title: "Open source, Apache 2.0", body: "Native SwiftUI app with a portable Go Core." },
 ] as const;
 
+/** Installs the cask from the tap `dil-eight/homebrew-tap`; it follows the latest GitHub release. */
+export const BREW_COMMAND = "brew install --cask dil-eight/tap/runnir";
+
 const BASE_FAQ = [
   {
     q: "What is Runnir?",
@@ -116,6 +119,10 @@ const BASE_FAQ = [
   {
     q: "Can I download Runnir today?",
     a: "Not yet. The first release is in development and no signed and notarized build has been published. The source code is public on GitHub, and this page switches the Download button to a real link as soon as a release is published.",
+  },
+  {
+    q: "Can I install Runnir with Homebrew?",
+    a: `Once a release is published, yes: ${BREW_COMMAND}. The cask comes from Runnir's own tap, dil-eight/homebrew-tap, and downloads the same signed and notarized disk image as GitHub Releases. Update it with brew upgrade --cask runnir, remove it with brew uninstall --cask runnir.`,
   },
   {
     q: "Which Macs does Runnir support?",
@@ -162,7 +169,7 @@ export function downloadNote(release: Release) {
 function downloadAnswer(release: Release) {
   if (!release)
     return "Not yet. The first release is in development and no signed and notarized build has been published. The source code is public on GitHub, and this page switches the Download button to a real link as soon as a release is published.";
-  const signed = "for macOS 15 or newer, signed with Developer ID and notarized by Apple. Download it above or from GitHub Releases";
+  const signed = `for macOS 15 or newer, signed with Developer ID and notarized by Apple. Download it above or from GitHub Releases, or install it with Homebrew: ${BREW_COMMAND}`;
   if (release.prerelease) {
     const c = channel(release.tag);
     return `Yes, as ${article(c)} ${c}: Runnir ${release.tag} is an early build ${signed}, and report problems on GitHub.`;

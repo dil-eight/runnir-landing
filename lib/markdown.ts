@@ -1,4 +1,4 @@
-import { COMPANY, COMPANY_EMAIL, DESCRIPTION, FEATURES, REPO_URL, RELEASES_URL, SITE_URL, TRUST, downloadNote, faq, featureStatus } from "./content";
+import { COMPANY, COMPANY_EMAIL, DESCRIPTION, FEATURES, REPO_URL, RELEASES_URL, SITE_URL, TRUST, BREW_COMMAND, downloadNote, faq, featureStatus } from "./content";
 import { getLatestRelease, type Release } from "./release";
 import { blogMarkdown, changelogMarkdown, demoteHeadings, loadDocs, pressMarkdown } from "./site-content";
 import { loadChangelog, longDay } from "./changelog";
@@ -6,7 +6,7 @@ import { loadPosts } from "./blog";
 
 export function downloadLine(r: Release) {
   return r
-    ? `Download: ${downloadNote(r)} ${r.downloadUrl}`
+    ? `Download: ${downloadNote(r)} ${r.downloadUrl}\nHomebrew: ${BREW_COMMAND}`
     : "Download: the first release is in development and not available yet. Signed and notarized builds do not exist yet.";
 }
 
@@ -87,7 +87,7 @@ export async function llmsTxt() {
 
 > ${DESCRIPTION}
 
-Runnir is a native SwiftUI macOS app with a portable Go Core, developed and promoted by ${COMPANY} (Florida, United States). It is free, licensed under the Apache License 2.0 and requires macOS 15 or newer. ${release ? downloadNote(release) : "The first release is in development; the source is public."}
+Runnir is a native SwiftUI macOS app with a portable Go Core, developed and promoted by ${COMPANY} (Florida, United States). It is free, licensed under the Apache License 2.0 and requires macOS 15 or newer. ${release ? `${downloadNote(release)} Install with Homebrew: ${BREW_COMMAND}` : "The first release is in development; the source is public."}
 
 ## Website
 

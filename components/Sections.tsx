@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { COMPANY, REPO_URL, RELEASES_URL, TRUST, downloadNote, faq } from "@/lib/content";
+import { BREW_COMMAND, COMPANY, REPO_URL, RELEASES_URL, TRUST, downloadNote, faq } from "@/lib/content";
 import { CookieSettingsButton } from "./ConsentBanner";
-import { CloneCommand } from "./CloneCommand";
+import { CopyCommand } from "./CopyCommand";
 import { DownloadButton } from "./DownloadButton";
 import { GitHubLink } from "./GitHubLink";
 import { Icon } from "./Icon";
@@ -62,7 +62,8 @@ export function DownloadSection({ release }: { release: Release }) {
           <DownloadButton release={release} location="download" label={release ? "Download latest release" : "Download for macOS"} />
           <GitHubLink location="download" label="View on GitHub" />
         </div>
-        <CloneCommand />
+        {release && <CopyCommand command={BREW_COMMAND} label="the Homebrew command" event="brew_copy" />}
+        <CopyCommand command={`git clone ${REPO_URL}.git`} label="the git clone command" event="clone_copy" />
         <p className="text-[13px] text-fg-2">
           {downloadNote(release)}
         </p>
