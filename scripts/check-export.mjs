@@ -58,4 +58,24 @@ for (const f of pages) {
   if (!legalVersion) check(inMap, `${path}: in the sitemap`);
 }
 
+// What AI search and assistants read: robots.txt points to the sitemap, llms.txt lists every documentation page and the
+// sections of the site, llms-full.txt carries the text of the documentation and the changelog, and documentation pages
+// and posts carry structured data.
+const robots = readFileSync(join(dir, "robots.txt"), "utf8");
+check(robots.includes(`Sitemap: ${SITE}/sitemap.xml`), "robots.txt names the sitemap");
+const llms = readFileSync(join(dir, "llms.txt"), "utf8");
+const full = readFileSync(join(dir, "llms-full.txt"), "utf8");
+const docUrls = [...sitemap.matchAll(/<loc>(https:\/\/www\.runnir\.com\/docs[^<]*)<\/loc>/g)].map((m) => m[1]);
+check(docUrls.length >= 2, `${docUrls.length} documentation pages in the sitemap`);
+for (const u of docUrls) {
+  check(llms.includes(`](${u})`), `llms.txt lists ${u}`);
+  check(full.includes(`Source: ${u}`), `llms-full.txt has the text of ${u}`);
+}
+for (const u of ["/changelog", "/blog", "/blog/rss.xml", "/press"]) check(llms.includes(`](${SITE}${u})`), `llms.txt lists ${u}`);
+check(full.includes("# Runnir changelog") && full.includes("# Press"), "llms-full.txt has the changelog and the press facts");
+check(!/<Callout|<CheckedAgainst/.test(full), "llms-full.txt has no unrendered MDX components");
+check(sitemap.includes(`<loc>${SITE}/llms-full.txt</loc>`), "llms-full.txt in the sitemap");
+for (const f of pages.filter((f) => f === "docs.html" || f.startsWith("docs/") || /^blog\/[a-z0-9-]+\.html$/.test(f)))
+  check(readFileSync(join(dir, f), "utf8").includes('application/ld+json'), `/${f.replace(/\.html$/, "")}: structured data`);
+
 process.exit(failed ? 1 : 0);
