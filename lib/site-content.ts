@@ -58,7 +58,7 @@ export function demoteHeadings(md: string): string {
 
 export function changelogMarkdown(): string {
   return loadChangelog()
-    .map((e) => `## ${e.tag}${e.prerelease ? " (pre-release)" : ""}, ${longDay(e.date)}\n\n${demoteHeadings(e.body.trim())}\n\nRelease: ${e.url}`)
+    .map((e) => `## ${e.tag}${e.prerelease ? " (pre-release)" : ""}, ${longDay(e.date)}\n\n${demoteHeadings(mdxToMarkdown(e.body))}\n\nRelease: ${e.url}`)
     .join("\n\n");
 }
 
