@@ -1,0 +1,90 @@
+---
+title: Command line
+description: Install the runnir command on macOS, Linux or Windows, and read runs, plan and run workflows locally from a terminal, with or without the app.
+---
+
+# Command line
+
+<CheckedAgainst />
+
+`runnir` is Runnir's command line. It works on the Git repository of the folder you run it in: it lists workflows and runs, reads job logs, shows what a pull request or a push would start, and runs workflows locally with act. When the Runnir app is running, the command goes through it. Without the app, on a Mac or on Linux and Windows, it works on its own.
+
+<Callout type="warning">
+The command line is new in this alpha. It has been tried by hand on a Mac with development builds, and the Linux archive in a container for reading workflows and runs. Not yet tried: the archives as signed and notarized by this release, `dispatch`, `runs cancel` and `runs rerun` against GitHub, macOS jobs and runs shown in the app's window when started from the command line, a GitHub Enterprise server, an expired sign-in of the app, local runs on Linux, and the Windows archive at run time.
+</Callout>
+
+## Install
+
+Each release has an archive per system and processor on the [releases page](https://github.com/dil-eight/runnir/releases): `runnir-cli-<version>-darwin-arm64.tar.gz` for a Mac with Apple silicon, `darwin-amd64` for an Intel Mac, `linux-arm64` and `linux-amd64`, and `windows-arm64.zip` and `windows-amd64.zip`. `runnir-cli-<version>-checksums.txt` lists their SHA-256.
+
+1. Download the archive for your computer and the checksums file into one folder.
+2. Check the archive: `shasum -a 256 -c --ignore-missing runnir-cli-*-checksums.txt` on a Mac, `sha256sum -c --ignore-missing runnir-cli-*-checksums.txt` on Linux.
+3. Unpack it: `tar -xzf runnir-cli-*.tar.gz`, or extract the `.zip` on Windows.
+4. Keep the unpacked folder whole and put it on your `PATH`, or link `runnir` from a folder that is on it. `runnir` finds act, and on a Mac its Keychain helper `RunnirKeychain.app`, next to the file a link points to.
+5. Run `runnir version` to check.
+
+The folder also holds act, the license and the third-party notices (`runnir licenses` prints Runnir's). This release is the first whose release workflow signs the Mac binaries and the helper with Runnir's Developer ID and sends them to Apple for notarization; the Linux and Windows ones are not signed.
+
+A Homebrew formula is planned after this release.
+
+## A first look
+
+Run the commands in your repository's folder, or pass `--repo PATH`:
+
+```bash
+runnir doctor
+runnir runs list --status failed
+runnir runs get RUN_ID
+runnir logs JOB_ID
+```
+
+`runnir doctor` says what the command found: the app or none, where the GitHub token comes from, act, the container engine, and on a Mac the Keychain helper. `runnir --help` lists every command. Answers are JSON, so scripts and agents can read them; `--json` gives the full structured answer.
+
+| Command | What it does |
+| --- | --- |
+| `workflows list`, `workflows get WORKFLOW` | The repository's workflows, one with the problems actionlint finds. |
+| `plan SCENARIO` | What a `pull_request`, `push`, `merge`, `tag`, `manual` or `schedule` would start, and why the others stay out. |
+| `runs list`, `runs get RUN_ID`, `logs JOB_ID` | Runs on GitHub, their jobs and steps, and a job's log. |
+| `prs` | Your pull requests with their CI. |
+| `local start`, `local list`, `local get`, `local stop` | Local runs with act. |
+| `values list`, `values set SET` | The secrets and variables local runs read. |
+| `dispatch WORKFLOW`, `runs cancel RUN_ID`, `runs rerun RUN_ID` | Start a workflow, cancel or re-run a run on GitHub. These act at once. |
+| `workspaces` | The workspaces Runnir knows. |
+| `mcp` | The same tools for an MCP client, over stdin and stdout. |
+
+## GitHub token
+
+Without the app, the command reads a token for the length of one command: from `GH_TOKEN`, `GITHUB_TOKEN`, then `gh auth token` of the [GitHub CLI](https://cli.github.com), and on a Mac last from the Runnir app's sign-in. It never stores, prints or renews a token. For a repository on a GitHub Enterprise server it reads `GH_ENTERPRISE_TOKEN`, `GITHUB_ENTERPRISE_TOKEN`, `gh auth token --hostname HOST`, then the app's sign-in for that server. Reading workflows and plans needs no token.
+
+## Run locally
+
+`runnir local start` runs a scenario's workflows with act, as [Run Locally](/docs/run-locally) does in the app, with the same rules: one local run per repository at a time, and jobs that need GitHub never run.
+
+```bash
+runnir plan pull_request --target main
+runnir local start pull_request --workflow CI
+```
+
+The command follows the run until it ends and stops it on Ctrl-C, removing its containers. `--workflow NAME:JOB,JOB` narrows it to jobs. `--detach` prints the run's id and lets it go on in the background; `runnir local get ID --wait end` follows it and `runnir local stop ID` stops it.
+
+Values for one run are never stored and a secret's value is never a flag's value, so it stays out of your shell's history:
+
+- `--secret-file FILE` and `--var-file FILE` read a dotenv file;
+- `--secret NAME` reads the value from the environment variable of that name;
+- `--var NAME=VALUE` sets a variable.
+
+A run whose workflows read values that have none is refused with their names; `--allow-missing-values` starts it anyway.
+
+## Saved values
+
+On a Mac, `runnir values list` and `runnir values set SET` read and save the values of local runs in the same Keychain items as the app, through the signed `RunnirKeychain.app` next to `runnir`. A value saved in one shows in the other. `values set` takes the value flags above and asks in the terminal first, naming the set and the names, never a value; `--yes` answers yes for you. Without a terminal and without `--yes` it is refused.
+
+On Linux and Windows, and with a `runnir` that is not from Runnir's archive, there are no saved values: `values list` shows the names the workflows read, and you pass values for each run.
+
+## For AI agents
+
+The [Runnir plugin](/docs/ai-agents) brings a `runnir-cli` skill that uses this command where Runnir's tools are not there: without the app, on Linux or Windows. It offers to install the command and installs it only after you say yes. `runnir mcp` serves the tools to an MCP client without the app; it saves values only when started with `--allow-values`, and runs macOS jobs without the sandbox only with `--allow-unsandboxed-macos`. Neither has been tried with an agent yet.
+
+## Analytics
+
+Without the app the command counts and sends nothing. A command that goes through the running app is counted as the app counts what you do, at the level you chose ([Privacy and security](/docs/privacy-and-security#analytics)).

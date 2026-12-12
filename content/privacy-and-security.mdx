@@ -13,7 +13,8 @@ This page is a summary. The binding text is the [Privacy Policy](/privacy).
 
 - Your GitHub sign-in, tokens for Enterprise servers and the values you save for local runs live only in the macOS Keychain, and in the memory of Runnir's helper while you are signed in. They are never written to files or logs.
 - Runnir never sees your GitHub password and embeds no client secret.
-- A build signed with its provisioning profile keeps them in the data protection keychain, readable by that app alone, so macOS does not ask for your login password item by item.
+- A build signed with its provisioning profile keeps them in the data protection keychain, in a group shared only with Runnir's [command line](/docs/command-line): its Keychain helper, signed by the same developer team, reads and saves them for `runnir`, and answers only programs signed by that team. macOS does not ask for your login password item by item.
+- The command line reads a GitHub token for the length of one command, from your environment, the GitHub CLI or Runnir's sign-in, and never stores, prints or renews it.
 - **Sign Out** removes a sign-in from the Keychain. Revoke the authorization on GitHub to end it there too ([GitHub access](/docs/github-access#sign-out)).
 
 ## What Runnir changes
@@ -32,7 +33,7 @@ Runnir counts a little, at one of three levels. Change it any time in **Settings
 | **Basic counts** | That Runnir was installed, and how many minutes local runs and cancelled runs saved. No identifier. On by default; the first window tells you so. |
 | **Usage analytics** | Basic counts, plus which screens, panels and actions you use and how runs and syncs turn out, with a random identifier not linked to you, your Mac or GitHub. Only if you agree. |
 
-Runnir never sends code, repository, workflow or branch names, paths, logs or anything you type. Counts leave once a day with no time finer than the day, to PostHog in the United States, and only from builds of a release tag: a build you compile yourself sends nothing. **What is sent** in Settings › Privacy shows what is waiting. The **Analytics ID** (usage level only) can be copied to ask for your data to be deleted.
+The command line counts nothing without the app; through the running app it is counted as the app counts. Runnir never sends code, repository, workflow or branch names, paths, logs or anything you type. Counts leave once a day with no time finer than the day, to PostHog in the United States, and only from builds of a release tag: a build you compile yourself sends nothing. **What is sent** in Settings › Privacy shows what is waiting. The **Analytics ID** (usage level only) can be copied to ask for your data to be deleted.
 
 The details are in [analytics and crash reporting](https://github.com/dil-eight/runnir/blob/main/docs/product/analytics-and-crash-reporting.md).
 

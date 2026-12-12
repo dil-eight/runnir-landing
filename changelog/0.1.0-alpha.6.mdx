@@ -1,0 +1,30 @@
+---
+version: 0.1.0-alpha.6
+date: 2026-12-12
+tag: v0.1.0-alpha.6
+prerelease: true
+---
+
+Runnir now has a command line that works with or without the app, on macOS, Linux and Windows.
+
+## Before you update
+
+- **Sign in again and save your values again.** Your GitHub sign-ins and the values of local runs now live in a Keychain group shared with the command line. The items earlier versions saved are not read: after updating, sign in again and save your secrets and variables again in **Secrets and Variables**.
+
+## New
+
+- **The `runnir` command.** List workflows and runs, read job logs, see what a pull request or a push would start, and run workflows locally with act, from a terminal in your repository. With the app running it goes through it; without it, it works on its own and takes your GitHub token from `GH_TOKEN`, `GITHUB_TOKEN`, the GitHub CLI or Runnir's sign-in. On a Mac it reads and saves the same values of local runs as the app. Each release has an archive per system and processor. See [Command line](/docs/command-line), including what has not been tried yet.
+- **A `runnir-cli` skill** in the Runnir plugin lets Claude Code or Codex use the command where Runnir's tools are not there, and offers to install it.
+
+## Changed
+
+- **Update checks** repeat every six hours instead of once a day.
+- **Local runs started by an agent** are planned in Runnir's helper, as the command line's are, and an agent can give values for one run without saving them.
+
+## Fixed
+
+- The scroll bar of **Secrets and Variables** sits at the window's edge.
+
+## Security
+
+- Built with Go 1.27.5 and `golang.org/x/net` 0.64.0 for GO-2026-7052.

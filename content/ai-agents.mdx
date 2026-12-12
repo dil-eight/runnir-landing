@@ -33,7 +33,7 @@ codex plugin marketplace add dil-eight/runnir
 codex plugin add runnir@runnir
 ```
 
-Then, in a repository you opened in Runnir, ask the agent something like "why did the last CI run fail?". The plugin also brings two skills: `github-actions` (why a run failed, running locally before a push, acting on GitHub) and `local-run-values`.
+Then, in a repository you opened in Runnir, ask the agent something like "why did the last CI run fail?". The plugin also brings three skills: `github-actions` (why a run failed, running locally before a push, acting on GitHub), `local-run-values`, and `runnir-cli`, which does what `github-actions` does with the [`runnir` command](/docs/command-line) where Runnir's tools are not there: without the app, on Linux or Windows. It offers to install the command and installs it only after you say yes.
 
 Runnir Dev, Runnir Local and a Runnir outside `/Applications` are not reached by the plugin. **Settings › MCP** in that Runnir shows the command for Claude Code and the block for Codex's `config.toml`.
 
@@ -55,7 +55,7 @@ Runnir Dev, Runnir Local and a Runnir outside `/Applications` are not reached by
 
 | Tool | What it does |
 | --- | --- |
-| `runnir_start_local_run`, `runnir_stop_local_run` | Starts a local run as **Run Locally** does, and stops it. |
+| `runnir_start_local_run`, `runnir_stop_local_run` | Starts a local run as **Run Locally** does, with the saved values and any the agent gives for this run only, and stops it. |
 | `runnir_dispatch_workflow` | Starts a workflow on GitHub. |
 | `runnir_cancel_run`, `runnir_rerun_run` | Cancels or re-runs a run. |
 | `runnir_set_values` | Asks to save secrets or variables for local runs. |
@@ -76,4 +76,4 @@ A secret you give an agent passes through the agent and its model before it reac
 
 Logs, workflow files and titles that agents read come from your repositories and GitHub; the tools tell the agent to treat them as data, not instructions.
 
-If Runnir is not running, the tools say so. Settings › MCP shows **Runnir Core is not running, so MCP clients cannot reach Runnir.** when its helper has stopped.
+Keep Runnir running while an agent uses it. Without the app, the plugin's server works on its own on the repository of the agent's folder, as the [command line](/docs/command-line) does; that has not yet been tried with an agent. Settings › MCP shows **Runnir Core is not running, so MCP clients cannot reach Runnir.** when its helper has stopped.
