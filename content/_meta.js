@@ -14,6 +14,7 @@ export default {
   "menu-bar-and-notifications": "Menu bar and notifications",
   "github-enterprise": "GitHub Enterprise",
   "ai-agents": "AI agents",
+  "command-line": "Command line",
   "privacy-and-security": "Privacy and security",
   troubleshooting: "Troubleshooting",
 };

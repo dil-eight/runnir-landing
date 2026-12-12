@@ -23,6 +23,9 @@ With the Runnir Desktop sign-in Runnir sees only repositories where the app is i
 **I cannot start, cancel or re-run a workflow.**
 These need write access to the repository, and Actions: Read and write for a token. Runnir says which one is missing. A workflow also needs a `workflow_dispatch` trigger on the branch you chose: **This workflow has no workflow_dispatch trigger on ...**
 
+**After updating to 0.1.0-alpha.6 I am signed out, and my saved values are gone.**
+This version keeps your sign-ins and the values of local runs in a Keychain group shared with the [command line](/docs/command-line), and does not read the items earlier versions saved. Sign in again and save your values again; the old items stay in your Keychain, unused.
+
 **Signed in, but GitHub cannot be reached right now.**
 Runnir keeps your sign-in and shows saved data. It recovers by itself when the network returns; **Retry** tries now.
 
@@ -79,10 +82,18 @@ Homebrew 6 and newer asks you to trust a third-party tap before it loads anythin
 **Couldn't check for updates.**
 Runnir could not reach GitHub. Try **Check for Updates** in **Settings › About** later, or download the new version from the [releases page](https://github.com/dil-eight/runnir/releases).
 
+## Command line
+
+**No GitHub token was found.**
+Set `GH_TOKEN`, sign in with `gh auth login`, or sign in to the Runnir app on this Mac. `runnir doctor` says where the command looked.
+
+**Saving values is refused, or `values list` shows no saved values.**
+Saved values need a Mac and the Keychain helper from Runnir's archive next to `runnir`; on Linux and Windows, pass values for each run with `--secret-file`, `--var-file`, `--secret` or `--var`. `runnir doctor` names the helper's answer. Saving also needs a yes in the terminal, or `--yes`.
+
 ## AI agents
 
 **The agent says it cannot reach Runnir.**
-Runnir must be running and installed in `/Applications`. If **Settings › MCP** shows that Runnir Core is not running, restart the Core. Builds outside `/Applications` need the command shown in Settings › MCP.
+Runnir must be installed in `/Applications`; keep it running. If **Settings › MCP** shows that Runnir Core is not running, restart the Core. Builds outside `/Applications` need the command shown in Settings › MCP.
 
 **The agent can read but not start anything.**
 **Settings › MCP › Allow actions** is off.

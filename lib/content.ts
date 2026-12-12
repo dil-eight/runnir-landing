@@ -142,7 +142,7 @@ const BASE_FAQ = [
   },
   {
     q: "What works today and what is planned?",
-    a: "Built for the first release: running workflows with typed inputs and saved launches, offline actionlint validation, local runs with act, runs with their jobs and logs, cancel and re-run, the Overview of what a pull request starts, the menu bar with pull requests and runs across repositories, notifications and GitHub Enterprise servers. Still to come: the first signed build from a release tag, automatic updates and local runs checked with the full GitHub runner images.",
+    a: "Built for the first release: running workflows with typed inputs and saved launches, offline actionlint validation, local runs with act, runs with their jobs and logs, cancel and re-run, the Overview of what a pull request starts, the menu bar with pull requests and runs across repositories, notifications, GitHub Enterprise servers, and the `runnir` command line on a Mac, with or without the app. Still to come: automatic updates, a Homebrew formula for the command line and local runs checked with the full GitHub runner images.",
   },
   {
     q: "Do I need Docker to use Runnir?",
@@ -194,8 +194,9 @@ const BUILT_STATUS = {
     "the menu bar with pull requests and runs across repositories",
     "notifications",
     "GitHub Enterprise servers",
+    "the runnir command line on a Mac, with or without the app",
   ],
-  planned: ["automatic updates", "local runs checked with the full GitHub runner images"],
+  planned: ["automatic updates", "a Homebrew formula for the command line", "local runs checked with the full GitHub runner images"],
 };
 
 function statusAnswer(release: Release) {
