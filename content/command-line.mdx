@@ -10,10 +10,22 @@ description: Install the runnir command on macOS, Linux or Windows, and read run
 `runnir` is Runnir's command line. It works on the Git repository of the folder you run it in: it lists workflows and runs, reads job logs, shows what a pull request or a push would start, and runs workflows locally with act. When the Runnir app is running, the command goes through it. Without the app, on a Mac or on Linux and Windows, it works on its own.
 
 <Callout type="warning">
-The command line is new in this alpha. It has been tried by hand on a Mac with development builds, and the Linux archive in a container for reading workflows and runs. Not yet tried: the archives as signed and notarized by this release, `dispatch`, `runs cancel` and `runs rerun` against GitHub, macOS jobs and runs shown in the app's window when started from the command line, a GitHub Enterprise server, an expired sign-in of the app, local runs on Linux, and the Windows archive at run time.
+The command line is new in this alpha. It has been tried by hand on a Mac with development builds, with the signed and notarized archive for Apple silicon and the Homebrew formula from this release, and with the Linux archive in a container for reading workflows and runs. Not yet tried: the Intel Mac archive, `dispatch`, `runs cancel` and `runs rerun` against GitHub, macOS jobs and runs shown in the app's window when started from the command line, a GitHub Enterprise server, an expired sign-in of the app, local runs on Linux, and the Windows archive at run time.
 </Callout>
 
 ## Install
+
+### Homebrew
+
+On a Mac or on Linux, install the command from Runnir's tap:
+
+```bash
+brew install dil-eight/tap/runnir-cli
+```
+
+The formula installs the archive of the same release (below), keeps it whole and links `runnir` into Homebrew's `bin`. Update with `brew upgrade runnir-cli`, remove with `brew uninstall runnir-cli`. The formula is separate from the app's cask: install either one, or both.
+
+### From an archive
 
 Each release has an archive per system and processor on the [releases page](https://github.com/dil-eight/runnir/releases): `runnir-cli-<version>-darwin-arm64.tar.gz` for a Mac with Apple silicon, `darwin-amd64` for an Intel Mac, `linux-arm64` and `linux-amd64`, and `windows-arm64.zip` and `windows-amd64.zip`. `runnir-cli-<version>-checksums.txt` lists their SHA-256.
 
@@ -23,9 +35,7 @@ Each release has an archive per system and processor on the [releases page](http
 4. Keep the unpacked folder whole and put it on your `PATH`, or link `runnir` from a folder that is on it. `runnir` finds act, and on a Mac its Keychain helper `RunnirKeychain.app`, next to the file a link points to.
 5. Run `runnir version` to check.
 
-The folder also holds act, the license and the third-party notices (`runnir licenses` prints Runnir's). This release is the first whose release workflow signs the Mac binaries and the helper with Runnir's Developer ID and sends them to Apple for notarization; the Linux and Windows ones are not signed.
-
-A Homebrew formula is planned after this release.
+The folder also holds act, the license and the third-party notices (`runnir licenses` prints Runnir's). The release workflow signs the Mac binaries and the helper with Runnir's Developer ID and has Apple notarize them; the Linux and Windows ones are not signed.
 
 ## A first look
 
